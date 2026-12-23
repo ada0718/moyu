@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <title>亦庄控股投资发展部摸鱼小站</title>
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --surface: #ffffff;
+      --surface-soft: #f0eee8;
+      --border: #e4e0d8;
+      --text: #222629;
+      --muted: #666d74;
+      --primary: #2b6e63;
+      --primary-hover: #235b52;
+      --primary-soft: #e6f2ef;
+      --primary-text: #ffffff;
+      --accent: #c97a3a;
+      --accent-soft: #fbf0e5;
+      --sky-top: #dceef9;
+      --sky-bot: #f5f9fc;
+      --shadow: 0 4px 16px rgba(34, 38, 41, 0.06);
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #131619;
+      --surface: #1b2026;
+      --surface-soft: #242a32;
+      --border: #2e3640;
+      --text: #edf1f5;
+      --muted: #98a2ad;
+      --primary: #5cb8a7;
+      --primary-hover: #4ca494;
+      --primary-soft: rgba(92, 184, 167, 0.14);
+      --primary-text: #0f1b19;
+      --accent: #e5a167;
+      --accent-soft: rgba(229, 161, 103, 0.16);
+      --sky-top: #1d2a38;
+      --sky-bot: #253342;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.34);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px 44px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--primary); }
+    .pill.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 9px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    /* Clack-Clack inspired Cat Companion + Beijing Weather Stage */
+    .cat-stage-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .cat-scene {
+      position: relative;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bot) 68%, var(--surface-soft) 68%, var(--surface-soft) 100%);
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+    .scene-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 3;
+    }
+    .weather-pill-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    .weather-icon-big { font-size: 24px; line-height: 1; }
+    .weather-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .weather-sub { font-size: 11.5px; color: var(--muted); }
+
+    .cat-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Cat interactive arena */
+    .cat-arena {
+      position: relative;
+      height: 158px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2;
+    }
+    .cat-speech {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: all 0.2s ease;
+      z-index: 4;
+    }
+    .cat-speech.alert {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .cat-svg-wrap {
+      width: 240px;
+      height: 132px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cat-svg-wrap.shift-out {
+      transform: translateX(120px) scale(0.9);
+      opacity: 0;
+    }
+    .cat-svg-wrap.shift-in {
+      animation: catEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes catEnter {
+      0% { transform: translateX(-110px) scale(0.92); opacity: 0; }
+      60% { transform: translateX(6px) scale(1.03); opacity: 1; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
+    }
+
+    .cat-paw { transition: transform 0.06s ease-out; transform-origin: center; }
+    .cat-paw.tap { transform: translateY(8px) scaleY(0.92); }
+    .cat-paw.raise { transform: translateY(-12px) rotate(-10deg); }
+    .cat-ear-l, .cat-ear-r { transition: transform 0.14s ease; transform-origin: bottom center; }
+    .cat-happy .cat-ear-l { transform: rotate(-10deg); }
+    .cat-happy .cat-ear-r { transform: rotate(10deg); }
+
+    .float-key {
+      position: absolute;
+      pointer-events: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      animation: keyFloat 0.72s ease-out forwards;
+      z-index: 5;
+    }
+    @keyframes keyFloat {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), -44px) scale(1.1); }
+    }
+
+    /* Weather particle effects inside sky */
+    .weather-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .fx-drop {
+      position: absolute;
+      top: -12px;
+      width: 2px;
+      height: 12px;
+      background: rgba(90, 145, 200, 0.45);
+      border-radius: 2px;
+      animation: rainFall 1.1s linear infinite;
+    }
+    .fx-snow {
+      position: absolute;
+      top: -12px;
+      font-size: 12px;
+      opacity: 0.7;
+      animation: snowFall 3.2s linear infinite;
+    }
+    @keyframes rainFall {
+      to { transform: translate(-18px, 195px); }
+    }
+    @keyframes snowFall {
+      to { transform: translate(18px, 195px) rotate(180deg); }
+    }
+
+    .cat-footer {
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+    }
+    .weather-tip-inline {
+      font-size: 12.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    /* Stretch Timer Compact Strip */
+    .timer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .timer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .timer-clock {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.5s linear;
+    }
+    .stretch-alert {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: none;
+    }
+    .stretch-alert.show {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: cardPop 0.28s ease;
+    }
+
+    /* Blind-box Random Card Area (NO browsable library!) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mode-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-tab:hover { border-color: var(--primary); }
+    .mode-tab.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+    .mode-tab-title { font-size: 13.5px; font-weight: 600; }
+    .mode-tab-sub { font-size: 11px; opacity: 0.78; }
+
+    .sub-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .sub-pills::-webkit-scrollbar { display: none; }
+    .sub-pills .pill { white-space: nowrap; flex-shrink: 0; }
+
+    .mystery-card {
+      position: relative;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .tag-live {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .mystery-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .mystery-icon {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 15px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+    }
+    .mystery-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+    .mystery-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .action-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .mystery-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Live Daily Online Pulse Strip */
+    .daily-feed-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(6px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop { animation: cardPop 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Favorites modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 75vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .fav-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      margin-bottom: 8px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <h1>🐾 亦庄控股投资发展部摸鱼小站</h1>
+          <div class="brand-sub" id="dateSub">正在连接北京今日状态…</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="offWorkBtn" class="pill mono" type="button" title="点击切换目标下班时间">⏳ 距 17:30 下班 --:--:--</button>
+        <button id="openFavBtn" class="pill" type="button">⭐ 收藏 <span id="favBadge" class="mono">0</span></button>
+        <button id="themeBtn" class="pill" type="button">🌙</button>
+      </div>
+    </header>
+
+    <!-- Clack-Clack Inspired Cat Companion + Live Beijing Weather -->
+    <section class="card cat-stage-card">
+      <div class="cat-scene" id="catScene" title="敲键盘或点击屏幕，猫猫会陪你一起拍键盘！">
+        <div class="weather-fx" id="weatherFx"></div>
+
+        <div class="scene-top">
+          <div class="weather-pill-box">
+            <span id="weatherIcon" class="weather-icon-big">🌤️</span>
+            <div>
+              <div class="weather-title">
+                <span>北京</span>
+                <span id="weatherTemp" class="mono" style="margin-left: 4px;">--°C</span>
+                <span id="weatherDesc" style="font-weight: 500; margin-left: 4px;">加载中</span>
+              </div>
+              <div id="weatherSub" class="weather-sub">实时天气联动中…</div>
+            </div>
+            <button id="refreshWeatherBtn" class="pill" style="padding: 3px 8px;" type="button" title="刷新北京实时天气">↻</button>
+          </div>
+
+          <div class="cat-meta-right">
+            <span id="catNamePill" class="pill" style="cursor: default;">🐱 今日值班：橘白猫</span>
+            <button id="switchCatBtn" class="pill" type="button" title="换一只猫猫值班">🔄 换猫值班</button>
+          </div>
+        </div>
+
+        <div class="cat-arena" id="catArena">
+          <div id="catSpeech" class="cat-speech">敲键盘或戳戳我，我陪你一起摸鱼～</div>
+          <div id="catSvgWrap" class="cat-svg-wrap">
+            <!-- Original cute SVG cat inspired by Clack-Clack keyboard companion -->
+            <svg viewBox="0 0 240 132" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-label="陪班猫猫">
+              <!-- Desk surface -->
+              <rect x="10" y="96" width="220" height="32" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2" />
+              <!-- Mini Keyboard -->
+              <rect x="42" y="102" width="110" height="20" rx="5" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5" />
+              <g fill="var(--border)">
+                <rect x="48" y="106" width="10" height="5" rx="1.5" />
+                <rect x="61" y="106" width="10" height="5" rx="1.5" />
+                <rect x="74" y="106" width="10" height="5" rx="1.5" />
+                <rect x="87" y="106" width="10" height="5" rx="1.5" />
+                <rect x="100" y="106" width="10" height="5" rx="1.5" />
+                <rect x="113" y="106" width="10" height="5" rx="1.5" />
+                <rect x="126" y="106" width="20" height="5" rx="1.5" />
+                <rect x="52" y="114" width="14" height="4" rx="1.5" />
+                <rect x="69" y="114" width="44" height="4" rx="1.5" />
+                <rect x="116" y="114" width="28" height="4" rx="1.5" />
+              </g>
+              <!-- Mini Mouse -->
+              <g id="miniMouse" transform="translate(172, 102)">
+                <rect x="0" y="0" width="22" height="20" rx="9" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5" />
+                <line x1="11" y1="0" x2="11" y2="8" stroke="var(--border)" stroke-width="1.2" />
+              </g>
+
+              <!-- Cat Body -->
+              <g id="catGroup">
+                <!-- Ears -->
+                <polygon id="catEarL" class="cat-ear-l" points="76,48 84,18 106,36" fill="#f3b673" stroke="#2f2a27" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon id="catEarInnerL" points="82,42 86,25 99,36" fill="#f7c8c8" />
+                <polygon id="catEarR" class="cat-ear-r" points="164,48 156,18 134,36" fill="#f3b673" stroke="#2f2a27" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon id="catEarInnerR" points="158,42 154,25 141,36" fill="#f7c8c8" />
+
+                <!-- Head & Torso -->
+                <path id="catBody" d="M68,96 C66,52 84,30 120,30 C156,30 174,52 172,96 Z" fill="#f3b673" stroke="#2f2a27" stroke-width="2.2" />
+                <!-- Belly / Muzzle patch (for bicolor/calico/siamese etc.) -->
+                <ellipse id="catPatch" cx="120" cy="84" rx="34" ry="18" fill="#fffaf3" opacity="0.95" />
+                <!-- Optional forehead stripe / spot -->
+                <g id="catMarkings" opacity="0.7">
+                  <path d="M112,33 L114,44 M120,31 L120,45 M128,33 L126,44" stroke="#c97d3c" stroke-width="2.6" stroke-linecap="round" />
+                </g>
+
+                <!-- Eyes -->
+                <g id="catEyes">
+                  <circle cx="101" cy="60" r="4.5" fill="#222629" />
+                  <circle cx="99.5" cy="58.5" r="1.5" fill="#ffffff" />
+                  <circle cx="139" cy="60" r="4.5" fill="#222629" />
+                  <circle cx="137.5" cy="58.5" r="1.5" fill="#ffffff" />
+                </g>
+                <!-- Blush -->
+                <ellipse cx="90" cy="67" rx="5.5" ry="3" fill="#f49797" opacity="0.55" />
+                <ellipse cx="150" cy="67" rx="5.5" ry="3" fill="#f49797" opacity="0.55" />
+                <!-- Nose & Mouth -->
+                <polygon points="117,65 123,65 120,69" fill="#e58a8a" />
+                <path d="M113,72 Q116.5,76 120,71 Q123.5,76 127,72" fill="none" stroke="#2f2a27" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Whiskers -->
+                <g stroke="#2f2a27" stroke-width="1.4" stroke-linecap="round" opacity="0.65">
+                  <line x1="78" y1="63" x2="62" y2="60" />
+                  <line x1="78" y1="69" x2="61" y2="71" />
+                  <line x1="162" y1="63" x2="178" y2="60" />
+                  <line x1="162" y1="69" x2="179" y2="71" />
+                </g>
+
+                <!-- Left Paw (Keyboard) -->
+                <g id="pawLeft" class="cat-paw">
+                  <ellipse id="pawLeftFill" cx="84" cy="96" rx="14" ry="10" fill="#fffaf3" stroke="#2f2a27" stroke-width="2.2" />
+                </g>
+                <!-- Right Paw (Keyboard / Mouse) -->
+                <g id="pawRight" class="cat-paw">
+                  <ellipse id="pawRightFill" cx="156" cy="96" rx="14" ry="10" fill="#fffaf3" stroke="#2f2a27" stroke-width="2.2" />
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weather-linked tip + clack counter strip -->
+      <div class="cat-footer">
+        <div class="weather-tip-inline">
+          <span id="weatherTipText">🌦️ 正在根据北京天气匹配今日专属建议…</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button id="nextWeatherTipBtn" class="btn btn-sm" type="button">换条天气建议</button>
+          <span class="tag mono" title="今日猫猫陪你敲键盘/互动次数">🐾 <strong id="clackCount">0</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 45-Minute Stretch Reminder -->
+    <section class="card" id="stretchCard">
+      <div class="timer-row">
+        <div class="timer-left">
+          <div id="stretchClock" class="timer-clock mono">45:00</div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600;">🧘 45 分钟伸懒腰提醒</div>
+            <div style="font-size: 12px; color: var(--muted);">今日已起来活动 <strong id="stretchDoneCount" class="mono">0</strong> 次</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+          <button id="toggleTimerBtn" class="btn btn-primary btn-sm" type="button">⏸ 暂停</button>
+          <button id="resetTimerBtn" class="btn btn-sm" type="button" title="重置 45 分钟">↻</button>
+          <button id="soundBtn" class="btn btn-sm" type="button" title="提示音开关">🔔</button>
+          <button id="notifyBtn" class="btn btn-sm" type="button" title="开启浏览器桌面通知">🖥️ 通知</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="stretchProgress" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div id="stretchAlertBox" class="stretch-alert">
+        <div style="flex: 1; min-width: 180px;">
+          <div style="font-weight: 700; font-size: 13px; margin-bottom: 2px;">⏰ 45 分钟到啦！起来伸个懒腰走两步</div>
+          <div id="stretchAlertText" style="font-size: 12.5px;"></div>
+        </div>
+        <button id="ackStretchBtn" class="btn btn-primary btn-sm" type="button">✅ 活动完了，下一轮</button>
+      </div>
+    </section>
+
+    <!-- Blind-Box Mode Tabs (Random Display Only — No Browsable Library) -->
+    <nav class="mode-tabs">
+      <button class="mode-tab active" data-mode="ideas" type="button">
+        <span class="mode-tab-title">🐟 摸鱼盲盒</span>
+        <span class="mode-tab-sub">随机抽灵感</span>
+      </button>
+      <button class="mode-tab" data-mode="trivia" type="button">
+        <span class="mode-tab-title">🤯 奇怪冷知识</span>
+        <span class="mode-tab-sub">每日联网+精选</span>
+      </button>
+      <button class="mode-tab" data-mode="psychology" type="button">
+        <span class="mode-tab-title">🧠 工作心理学</span>
+        <span class="mode-tab-sub">松弛小原理</span>
+      </button>
+    </nav>
+
+    <!-- Sub-filter pills for Ideas (still random blind-box only!) -->
+    <div id="ideaCategoryBar" class="sub-pills"></div>
+
+    <!-- Single Mystery Draw Card -->
+    <section class="card mystery-card" id="mysteryCard">
+      <div>
+        <div class="card-meta-row">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+            <span id="cardSourceBadge" class="tag tag-live">📅 今日限定签</span>
+            <span id="cardCategoryBadge" class="tag">找同事摸鱼</span>
+            <span id="cardExtraBadge" class="tag">⏱ 3 分钟</span>
+          </div>
+          <button id="cardFavBtn" class="pill" style="padding: 3px 10px;" type="button">☆ 收藏</button>
+        </div>
+
+        <div class="mystery-content" id="mysteryContent">
+          <div id="cardIcon" class="mystery-icon">🍵</div>
+          <div style="flex: 1; min-width: 0;">
+            <p id="cardTitle" class="mystery-title"></p>
+            <p id="cardBody" class="mystery-desc"></p>
+            <div id="cardActionBox" class="action-note hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mystery-actions">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button id="drawBtn" class="btn btn-primary" type="button">🎲 再抽一张</button>
+          <button id="dailySignBtn" class="btn" type="button">📅 今日签</button>
+        </div>
+        <button id="copyCardBtn" class="btn btn-sm" type="button">📋 复制分享</button>
+      </div>
+    </section>
+
+    <!-- Live Daily Online Sync Status -->
+    <footer class="daily-feed-strip">
+      <span id="liveFeedStatus">🌐 正在同步今日联网新鲜内容（历史上的今天 / 维基随机冷知识 / 每日一句）…</span>
+      <button id="refreshFeedBtn" class="btn btn-sm" type="button">🔄 联网拉一条新鲜的</button>
+    </footer>
+  </div>
+
+  <!-- Favorites Modal -->
+  <div id="favModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <strong>⭐ 我收藏的卡片</strong>
+        <button id="closeFavBtn" class="btn btn-sm" type="button">关闭</button>
+      </div>
+      <div id="favList"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+// 摸鱼灵感、奇怪冷知识与工作心理学内置题库
+window.WORK_APP_DATA = {
+  // 六大摸鱼分类（共 210 条）
+  ideaCategories: [
+    { id: 'all',      label: '全部点子', icon: '✨' },
+    { id: 'team',     label: '找同事摸鱼', icon: '🫶' },
+    { id: 'weather',  label: '天气联动', icon: '🌦️' },
+    { id: 'desk',     label: '桌面小事', icon: '🐟' },
+    { id: 'walk',     label: '合法走动', icon: '🚶' },
+    { id: 'daydream', label: '放空发呆', icon: '🧠' },
+    { id: 'life',     label: '理顺生活', icon: '🎁' }
+  ],
+
+  ideas: [
+    // ==================== 1. 找同事摸鱼 (30条，仅出现姓名，无标签) ====================
+    { id: 't01', cat: 'team', mascot: '🍵', dur: '3 分钟', text: '去茶水间顺手给魁哥倒杯热茶，放下时自然夸一句：“魁哥今天这状态，一看就稳了！”', tip: '顺便听魁哥讲两句趣事，笑完直接回血。' },
+    { id: 't02', cat: 'team', mascot: '🎙️', dur: '4 分钟', text: '找魁哥聊两句不费脑的日常，听他贫几句，笑一笑心情立刻轻松不少。', tip: '插科打诨两分钟，等于精神充电 15%。' },
+    { id: 't03', cat: 'team', mascot: '☕', dur: '3 分钟', text: '泡咖啡或茶的时候顺便问一句魁哥要不要顺手带一杯，顺理成章在茶水间多站两分钟。', tip: '顺手的小关照最拉好感。' },
+    { id: 't04', cat: 'team', mascot: '😄', dur: '3 分钟', text: '把刚才看到的一条好玩段子分享给魁哥，顺便听听他的神回复。', tip: '好笑的事分享出去，快乐直接翻倍。' },
+    { id: 't05', cat: 'team', mascot: '🌷', dur: '2 分钟', text: '路过巍的工位时真诚夸一句她今天的穿搭或气色，然后美美地去接杯水。', tip: '互相夸夸，双方都能收获好心情。' },
+    { id: 't06', cat: 'team', mascot: '🛍️', dur: '3 分钟', text: '找巍聊两分钟最近种草的好物、美食或好看的剧，参考一下她的好品味。', tip: '聊完顺手记进自己的下班愿望清单。' },
+    { id: 't07', cat: 'team', mascot: '📸', dur: '3 分钟', text: '问问巍周末有没有去过什么拍照好看或者氛围很舒服的小店。', tip: '提前给下个周末攒一个出门理由。' },
+    { id: 't08', cat: 'team', mascot: '🧁', dur: '2 分钟', text: '下午有点嘴馋时，问问巍最近有没有发现什么好吃的小甜点或零食。', tip: '一起拼单下午茶，快乐加倍。' },
+    { id: 't09', cat: 'team', mascot: '🎀', dur: '3 分钟', text: '去齐齐旁边唠两句轻松小日常，或者顺手给她发一个可爱表情包。', tip: '聊会儿轻松话题，给大脑换换空气。' },
+    { id: 't10', cat: 'team', mascot: '🧋', dur: '3 分钟', text: '问问齐齐最近有没有挖到什么好喝的奶茶或宝藏小店，顺便决定下午茶喝啥。', tip: '她的推荐一般很靠谱，不容易踩雷。' },
+    { id: 't11', cat: 'team', mascot: '🎬', dur: '3 分钟', text: '向齐齐打听一下最近在追什么下饭剧或综艺，拯救今晚吃饭不知道看啥的难题。', tip: '顺便收获一个下班后的共同话题。' },
+    { id: 't12', cat: 'team', mascot: '🌸', dur: '2 分钟', text: '夸一句齐齐今天桌上的小摆件、杯子或者新换的配饰真好看。', tip: '注意到别人用心的小细节，对方会开心一下午。' },
+    { id: 't13', cat: 'team', mascot: '💬', dur: '1 分钟', text: '悄悄给军超发一条简短有趣的文字或表情包，不用催他秒回，让他按自己的节奏看。', tip: '轻轻松松打个招呼，彼此都很自在。' },
+    { id: 't14', cat: 'team', mascot: '🍬', dur: '2 分钟', text: '顺手拿颗小糖果或小零食轻轻放在军超桌角，微笑点个头就潇洒撤退。', tip: '安静投喂完就走，简单又贴心。' },
+    { id: 't15', cat: 'team', mascot: '🎧', dur: '2 分钟', text: '发一首最近单曲循环的好歌链接给军超，附一句“这首挺好听，有空可以听听”。', tip: '不打扰工作节奏的温和互动。' },
+    { id: 't16', cat: 'team', mascot: '📘', dur: '2 分钟', text: '看到一条好玩的冷知识顺手转发给军超，不用寒暄，看完会心一笑就行。', tip: '高质量的文字摸鱼交流。' },
+    { id: 't17', cat: 'team', mascot: '⚡', dur: '2 分钟', text: '路过周兵工位时顺嘴夸一句：“周兵这效率也太高了！”', tip: '蹭一点高效气场，说不定待会儿干活能顺滑 10%。' },
+    { id: 't18', cat: 'team', mascot: '🧠', dur: '4 分钟', text: '手头有卡壳的小地方别自己干瞪眼，起身去向周兵请教两分钟，顺便活动下筋骨。', tip: '听他点拨两句，合法站立还能早点收工。' },
+    { id: 't19', cat: 'team', mascot: '🛠️', dur: '3 分钟', text: '问问周兵平时有没有什么顺手的效率小工具或快捷键，顺便偷师两招。', tip: '学一个新快捷键，以后每天多省 3 分钟摸鱼。' },
+    { id: 't20', cat: 'team', mascot: '🍵', dur: '2 分钟', text: '接水路过周兵时提醒他一句“别光顾着忙，也起来活动一下”，顺手关照一下。', tip: '互相提醒起身，一起保护腰椎。' },
+    { id: 't21', cat: 'team', mascot: '☀️', dur: '3 分钟', text: '感觉有点犯困的时候，去找贵梁聊两句，沾沾他那股热热闹闹的好情绪。', tip: '聊上两分钟，电量悄悄回升 20%。' },
+    { id: 't22', cat: 'team', mascot: '🚶', dur: '5 分钟', text: '喊上贵梁一起去接水或者下楼溜达一圈，路上随便聊聊最近好玩的事。', tip: '找个好搭子一起散步，完全不会冷场。' },
+    { id: 't23', cat: 'team', mascot: '🎉', dur: '3 分钟', text: '问问贵梁最近有没有遇到什么好玩的小事，或者周末打算去哪儿玩。', tip: '听听开心的事，自己也会跟着轻快起来。' },
+    { id: 't24', cat: 'team', mascot: '🥤', dur: '4 分钟', text: '下午三点半电量告急时，拉贵梁一起拼单买杯喝的，互相续一口气。', tip: '有搭子一起等外卖，时间过得特别快。' },
+    { id: 't25', cat: 'team', mascot: '🍓', dur: '3 分钟', text: '去问问鑫今天带了什么好吃的水果，顺便打听一下最近哪家水果最甜。', tip: '如果刚好碰上切水果，说不定还能蹭上一块。' },
+    { id: 't26', cat: 'team', mascot: '🍊', dur: '2 分钟', text: '和鑫交流一下当季最值得买的水果，顺手给今晚回家的自己也下单一份。', tip: '顺便提醒自己今天也要补充点维生素。' },
+    { id: 't27', cat: 'team', mascot: '🍉', dur: '3 分钟', text: '向鑫请教怎么挑甜一点的瓜果或者橘子，把实用生活技能点满。', tip: '下次去超市挑水果就能直接派上用场。' },
+    { id: 't28', cat: 'team', mascot: '🍇', dur: '2 分钟', text: '洗一点自己带的小零食或水果分给鑫尝尝，开启一场愉快的美味交换。', tip: '工位投喂是最快的快乐传递方式。' },
+    { id: 't29', cat: 'team', mascot: '☕', dur: '4 分钟', text: '去茶水间慢悠悠晃一圈，看看能不能随机偶遇魁哥、巍、齐齐或贵梁聊两句。', tip: '偶遇不到就当自己带薪散步，怎么算都不亏。' },
+    { id: 't30', cat: 'team', mascot: '✨', dur: '2 分钟', text: '休息两分钟，顺便想想今天可以给魁哥、巍、齐齐、军超、周兵、贵梁或鑫谁顺手带杯水或分颗糖。', tip: '和合拍的同事们一起上班，日子其实挺轻快的。' },
+
+    // ==================== 2. 天气联动点子 (35条，7种天气各5条) ====================
+    // 晴天 sunny
+    { id: 'w01', cat: 'weather', weather: 'sunny', mascot: '☀️', dur: '3 分钟', text: '外面太阳正好！去窗边晒 3 分钟背或手背，给身体免费充一点维生素 D。', tip: '阳光是天然的情绪调节器。' },
+    { id: 'w02', cat: 'weather', weather: 'sunny', mascot: '🕶️', dur: '4 分钟', text: '天气这么晴朗，喊上贵梁下楼绕着楼下晒晒太阳走一圈，呼吸口带阳光味的空气。', tip: '晒完太阳回工位，困意直接少一半。' },
+    { id: 'w03', cat: 'weather', weather: 'sunny', mascot: '🌇', dur: '2 分钟', text: '晴天的傍晚最容易出绝美晚霞，先定个心眼，快下班前记得去窗边蹲一眼。', tip: '看到晚霞的一瞬间，一整天都值了。' },
+    { id: 'w04', cat: 'weather', weather: 'sunny', mascot: '📷', dur: '2 分钟', text: '顺手拍一张窗外透亮的蓝天和云朵，当今天的朋友圈素材或者发给朋友看看。', tip: '记录一下今天的好天气。' },
+    { id: 'w05', cat: 'weather', weather: 'sunny', mascot: '🧺', dur: '2 分钟', text: '趁着大晴天，想想今晚回家要不要顺手洗洗床单或把大衣拿出去透透气。', tip: '晴天特别适合给生活做点清爽小安排。' },
+    // 阴天/多云 cloudy
+    { id: 'w06', cat: 'weather', weather: 'cloudy', mascot: '☁️', dur: '3 分钟', text: '阴天光线柔和不刺眼，最适合去窗边看一会儿慢慢飘的云，彻底放空大脑。', tip: '盯着云发呆，整个人会跟着慢下来。' },
+    { id: 'w07', cat: 'weather', weather: 'cloudy', mascot: '🎧', dur: '4 分钟', text: '多云的天气自带一点慵懒氛围，戴上耳机听一首爵士乐或轻柔民谣吧。', tip: '阴天和温柔的歌是绝配。' },
+    { id: 'w08', cat: 'weather', weather: 'cloudy', mascot: '🍵', dur: '3 分钟', text: '阴天容易犯困，去茶水间泡一杯香气浓郁的乌龙茶或美式，慢慢抿两口。', tip: '闻着茶香，困意就散得差不多了。' },
+    { id: 'w09', cat: 'weather', weather: 'cloudy', mascot: '📖', dur: '4 分钟', text: '趁着阴天安静的氛围，翻两条奇怪的冷知识或工作心理学小卡片，换换脑子。', tip: '不刺眼的天气，阅读体验刚刚好。' },
+    { id: 'w10', cat: 'weather', weather: 'cloudy', mascot: '🍜', dur: '2 分钟', text: '阴天总让人想吃点香喷喷的碳水，现在开始物色今晚吃炒饭、拉面还是麻辣烫吧。', tip: '提前选好晚饭，下午更有奔头。' },
+    // 雨天 rainy
+    { id: 'w11', cat: 'weather', weather: 'rainy', mascot: '🌧️', dur: '3 分钟', text: '外面在下雨，站在窗边看两分钟雨滴打在玻璃上的轨迹，听听天然白噪音。', tip: '下雨天在室内摸鱼，安全感直接拉满。' },
+    { id: 'w12', cat: 'weather', weather: 'rainy', mascot: '☕', dur: '4 分钟', text: '雨天最配热饮！去冲一杯热可可、红茶或拿铁，顺手也给魁哥带一杯热茶。', tip: '捧着热杯子听雨，氛围感满分。' },
+    { id: 'w13', cat: 'weather', weather: 'rainy', mascot: '☂️', dur: '2 分钟', text: '提前确认一下自己今天带没带伞、下班路况如何，顺便提醒一下巍和齐齐带伞。', tip: '有备无患，下班才不会手忙脚乱。' },
+    { id: 'w14', cat: 'weather', weather: 'rainy', mascot: '🎵', dur: '4 分钟', text: '打开音乐软件搜一份“雨天歌单”，把耳机音量调小一点，假装自己在街角咖啡馆。', tip: '雨天自带文艺滤镜。' },
+    { id: 'w15', cat: 'weather', weather: 'rainy', mascot: '🍲', dur: '3 分钟', text: '下雨天最适合吃热乎乎的汤锅或寿喜烧，趁现在规划一下今晚的温暖晚餐。', tip: '用一顿热饭抵消雨天的潮湿感。' },
+    // 雪天 snowy
+    { id: 'w16', cat: 'weather', weather: 'snowy', mascot: '❄️', dur: '3 分钟', text: '下雪啦！立刻去窗边看雪花慢慢飘落，顺便拍张小视频留念。', tip: '不管多大年纪，看到下雪都会开心三分钟。' },
+    { id: 'w17', cat: 'weather', weather: 'snowy', mascot: '🧣', dur: '2 分钟', text: '下雪路面容易滑，悄悄规划一下今晚最稳妥的回家路线，顺便查查地铁人多不多。', tip: '平平安安回家最重要。' },
+    { id: 'w18', cat: 'weather', weather: 'snowy', mascot: '🫖', dur: '4 分钟', text: '雪天一定要喝热的！去接一杯滚烫的温开水或姜茶，暖暖手再回来敲键盘。', tip: '手脚暖和了，干活才不会缩手缩脚。' },
+    { id: 'w19', cat: 'weather', weather: 'snowy', mascot: '🍢', dur: '3 分钟', text: '下雪天和烤红薯、糖炒栗子、热关东煮简直绝配，看看回家路上有哪家顺路买。', tip: '给自己准备一份冬日限定小奖励。' },
+    { id: 'w20', cat: 'weather', weather: 'snowy', mascot: '☃️', dur: '3 分钟', text: '和魁哥、贵梁聊聊雪景，或者问问大家下雪天最想吃什么暖身大餐。', tip: '雪天大家聊起吃来格外来劲。' },
+    // 寒冷 cold
+    { id: 'w21', cat: 'weather', weather: 'cold', mascot: '🧤', dur: '2 分钟', text: '今天气温偏低，站起来原地搓搓手、踮踮脚尖 30 秒，让血液循环起来。', tip: '比一直缩在椅子上暖和多了。' },
+    { id: 'w22', cat: 'weather', weather: 'cold', mascot: '🥣', dur: '3 分钟', text: '天冷适合喝热汤！搜一搜公司附近或家附近评分高的牛肉面、羊汤或砂锅粥。', tip: '光想想热汤冒热气的画面就暖了一半。' },
+    { id: 'w23', cat: 'weather', weather: 'cold', mascot: '🧴', dur: '1 分钟', text: '冷空气最容易让皮肤干燥，现在立刻涂一次护手霜和润唇膏吧。', tip: '工位精致护理，30 秒搞定。' },
+    { id: 'w24', cat: 'weather', weather: 'cold', mascot: '🫖', dur: '3 分钟', text: '去茶水间续一杯热水，顺手把保温杯盖子拧紧，保证接下来一小时随时有热水喝。', tip: '冬天续命第一法则：热水不断档。' },
+    { id: 'w25', cat: 'weather', weather: 'cold', mascot: '🛋️', dur: '2 分钟', text: '天这么冷，提前想想今晚回家钻进暖烘烘被窝里的幸福瞬间，动力加 10%。', tip: '温暖的被窝正在家里等你。' },
+    // 炎热 hot
+    { id: 'w26', cat: 'weather', weather: 'hot', mascot: '🍉', dur: '3 分钟', text: '外面热烘烘的，去问问鑫今天吃没吃冰镇水果，或者一起聊聊最解暑的瓜果。', tip: '聊着冰西瓜，体感温度下降两度。' },
+    { id: 'w27', cat: 'weather', weather: 'hot', mascot: '🧋', dur: '3 分钟', text: '天热犯困，找齐齐或巍拼一杯少冰清清爽爽的果茶或冰美式吧。', tip: '一口冰饮下去，大脑瞬间重启。' },
+    { id: 'w28', cat: 'weather', weather: 'hot', mascot: '💧', dur: '2 分钟', text: '热天待在空调房最容易缺水，现在起身去接满满一大杯常温水咕咚咕咚喝掉半杯。', tip: '补水到位，下午才不会头昏沉沉。' },
+    { id: 'w29', cat: 'weather', weather: 'hot', mascot: '🧊', dur: '2 分钟', text: '去洗手间用凉水冲冲手腕内侧和指尖，清凉感顺着血管上来特别提神。', tip: '零成本物理降温法。' },
+    { id: 'w30', cat: 'weather', weather: 'hot', mascot: '🏖️', dur: '3 分钟', text: '打开地图看看海边城市或者凉快避暑胜地的风景照，进行一场精神避暑。', tip: '看一眼大海，心都跟着静下来了。' },
+    // 大风 windy
+    { id: 'w31', cat: 'weather', weather: 'windy', mascot: '🌬️', dur: '2 分钟', text: '外面风呼呼吹，庆幸自己正稳稳坐在温暖避风的室内，端起水杯喝一口压压惊。', tip: '听风声的时候，室内格外让人安心。' },
+    { id: 'w32', cat: 'weather', weather: 'windy', mascot: '🧥', dur: '2 分钟', text: '风大体感会冷不少，想想下班出门拉链要拉到哪儿，顺便整理下工位上的小外套。', tip: '别被大风吹感冒啦。' },
+    { id: 'w33', cat: 'weather', weather: 'windy', mascot: '🌳', dur: '2 分钟', text: '去窗边看看被风吹得晃来晃去的树梢，感受大自然的动态壁纸。', tip: '比盯着静态表格治愈多了。' },
+    { id: 'w34', cat: 'weather', weather: 'windy', mascot: '💧', dur: '1 分钟', text: '大风天空气干燥，多喝两口温水润润嗓子，顺手擦一下护手霜。', tip: '保湿做得好，整个人更舒服。' },
+    { id: 'w35', cat: 'weather', weather: 'windy', mascot: '🍲', dur: '3 分钟', text: '风大的日子下班就别在室外多逗留了，现在选好一家直达且暖和的晚饭去处吧。', tip: '把下班动线规划得舒舒服服。' },
+
+    // ==================== 3. 桌面小事 (40条) ====================
+    { id: 'd01', cat: 'desk', mascot: '🗺️', dur: '4 分钟', text: '打开地图随机滑到一个没去过的小城，看看那里的街景和评分最高的早餐店。', tip: '假装自己已经在休年假了。' },
+    { id: 'd02', cat: 'desk', mascot: '🗂️', dur: '3 分钟', text: '清理电脑桌面和下载文件夹，顺手把积灰的旧截图全扔进回收站。', tip: '看起来像在认真整理资料，其实纯属解压。' },
+    { id: 'd03', cat: 'desk', mascot: '📖', dur: '5 分钟', text: '去百科随便点开一个冷门词条，比如某种深海鱼、某种稀奇矿石或某个消失的古国。', tip: '学点完全用不上的知识，大脑反而很放松。' },
+    { id: 'd04', cat: 'desk', mascot: '🌍', dur: '2 分钟', text: '查查冰岛、新西兰或者撒哈拉沙漠此刻的气温和日出日落时间。', tip: '一秒拓展空间感，工位都变大了。' },
+    { id: 'd05', cat: 'desk', mascot: '🎧', dur: '4 分钟', text: '戴上耳机，把一首你很久没听但曾经单曲循环的歌从头听到尾。', tip: '这四分钟里，什么工作都先暂停。' },
+    { id: 'd06', cat: 'desk', mascot: '🖼️', dur: '3 分钟', text: '给电脑或手机换一张顺眼的新壁纸，色调选个看着不累眼睛的。', tip: '换张壁纸，约等于换了个工位。' },
+    { id: 'd07', cat: 'desk', mascot: '⌨️', dur: '2 分钟', text: '用纸巾或湿巾把键盘缝隙、鼠标和手机屏幕认真擦干净。', tip: '工具清爽了，敲字心情都会好一点。' },
+    { id: 'd08', cat: 'desk', mascot: '🎨', dur: '3 分钟', text: '在纸上或画图板里随手涂鸦几笔：画只歪歪扭扭的小猫、一朵云或者几何图案。', tip: '不用画得好看，手部放空很解压。' },
+    { id: 'd09', cat: 'desk', mascot: '🔖', dur: '4 分钟', text: '整理浏览器书签栏，把早就不会再点开的旧链接痛快删掉十个。', tip: '数字断舍离，瞬间神清气爽。' },
+    { id: 'd10', cat: 'desk', mascot: '🎵', dur: '4 分钟', text: '新建一个“下班路上专用歌单”，往里挑五首听了会脚步变轻的歌。', tip: '为今天的下班仪式提前铺垫。' },
+    { id: 'd11', cat: 'desk', mascot: '🎥', dur: '4 分钟', text: '去电影网站挑一部评分 8.5 以上但一直没看的片子，加入本周末观影清单。', tip: '提前锁定周末精神食粮。' },
+    { id: 'd12', cat: 'desk', mascot: '🍽️', dur: '3 分钟', text: '打开美食软件云逛街，收藏两家看起来特别好吃但还没去过的餐厅。', tip: '赛博探店，零热量零消费。' },
+    { id: 'd13', cat: 'desk', mascot: '📝', dur: '3 分钟', text: '在备忘录写下“这周最让我开心的一件小事”，哪怕只是吃到一口脆苹果。', tip: '把好事情存下来，不容易被忘掉。' },
+    { id: 'd14', cat: 'desk', mascot: '🧩', dur: '4 分钟', text: '做一道超简单的数独、成语接龙或猜字小谜题，让逻辑脑换个赛道玩一会儿。', tip: '换种方式用脑也是一种休息。' },
+    { id: 'd15', cat: 'desk', mascot: '🌌', dur: '3 分钟', text: '去看看 NASA 每日天文图，欣赏一张几百万光年外的星云照片。', tip: '看看宇宙，眼前的杂事瞬间小得像尘埃。' },
+    { id: 'd16', cat: 'desk', mascot: '🐼', dur: '3 分钟', text: '看两分钟大熊猫啃竹子或者小水豚泡温泉的慢镜头视频。', tip: '记得调静音，治愈力 100%。' },
+    { id: 'd17', cat: 'desk', mascot: '✍️', dur: '2 分钟', text: '找张便签纸，练着写十遍自己的签名，看看能不能设计出更帅气的版本。', tip: '说不定哪天签大单就用上了。' },
+    { id: 'd18', cat: 'desk', mascot: '📚', dur: '4 分钟', text: '翻开电子书或收藏的文章读两页，不求做笔记，纯粹享受阅读。', tip: '碎片时间也能读完一本书。' },
+    { id: 'd19', cat: 'desk', mascot: '🪴', dur: '2 分钟', text: '把工位上的数据线、笔、水杯和笔记本重新摆整齐，强迫症看了都舒坦。', tip: '桌面整洁度提升，心情同步上升。' },
+    { id: 'd20', cat: 'desk', mascot: '🎙️', dur: '5 分钟', text: '找一期轻松幽默的播客听 5 分钟，当做工位背景音。', tip: '听别人聊天，自己不费力还很解闷。' },
+    { id: 'd21', cat: 'desk', mascot: '🧪', dur: '3 分钟', text: '查一个困扰你很久的小问题，比如“为什么天空是蓝的”或“猫咪为什么爱钻纸箱”。', tip: '满足一次小小的求知欲。' },
+    { id: 'd22', cat: 'desk', mascot: '📷', dur: '4 分钟', text: '翻看手机相册里“一年前的今天”，重温一下当时在干嘛、吃了啥。', tip: '时间胶囊总能带来意外惊喜。' },
+    { id: 'd23', cat: 'desk', mascot: '🎹', dur: '3 分钟', text: '找一段纯钢琴曲或宫崎骏配乐放上三分钟，给大脑做个 SPA。', tip: '无歌词的音乐最不抢注意力。' },
+    { id: 'd24', cat: 'desk', mascot: '🗓️', dur: '2 分钟', text: '打开年历算算离下一个小长假还有几天，提前畅想一下请假拼假攻略。', tip: '提前做梦不花钱。' },
+    { id: 'd25', cat: 'desk', mascot: '🛍️', dur: '3 分钟', text: '看看自己心仪已久的小物件有没有出新款或测评，理性种草（也可以理性拔草）。', tip: '研究测评的过程本身就很快乐。' },
+    { id: 'd26', cat: 'desk', mascot: '🏺', dur: '4 分钟', text: '线上逛一下故宫或某个博物馆的文物高清大图，看看古人的审美有多绝。', tip: '三分钟文化熏陶，气质拉满。' },
+    { id: 'd27', cat: 'desk', mascot: '🍜', dur: '3 分钟', text: '搜一个 10 分钟就能搞定的快手家常菜菜谱，周末回家试着做一次。', tip: '自己做饭的成就感很治愈。' },
+    { id: 'd28', cat: 'desk', mascot: '💬', dur: '2 分钟', text: '整理一下微信表情包，把最近最爱用的几个移到最前面，删掉几个过气的。', tip: '下次斗图快人一步。' },
+    { id: 'd29', cat: 'desk', mascot: '🌤️', dur: '2 分钟', text: '查看本周末的天气预报，决定周末是出门撒欢还是理直气壮在家宅着。', tip: '提前锁定周末基调。' },
+    { id: 'd30', cat: 'desk', mascot: '✈️', dur: '4 分钟', text: '查查从你所在城市出发、下个月最便宜的往返机票能飞到哪里。', tip: '有时候便宜机票会给你超棒的旅行灵感。' },
+    { id: 'd31', cat: 'desk', mascot: '🎮', dur: '3 分钟', text: '测试一下自己的打字速度或者反应速度，就玩两局，破个小纪录就收手。', tip: '假装自己在练打字基本功。' },
+    { id: 'd32', cat: 'desk', mascot: '🔤', dur: '3 分钟', text: '学三个好玩的冷门成语或地道英文口语表达，顺手默念两遍。', tip: '轻轻松松涨一点词库。' },
+    { id: 'd33', cat: 'desk', mascot: '🏠', dur: '4 分钟', text: '逛逛家居灵感图，收藏一两盏好看的小台灯或桌面收纳好物。', tip: '把生活空间变舒服的念头很让人愉悦。' },
+    { id: 'd34', cat: 'desk', mascot: '📧', dur: '3 分钟', text: '把邮箱里没用的广告订阅退订 5 个，顺手一键清空垃圾箱。', tip: '以后每天少收一堆弹窗干扰。' },
+    { id: 'd35', cat: 'desk', mascot: '📱', dur: '3 分钟', text: '把手机桌面上很久没点开过的 App 卸载两个，释放内存也释放注意力。', tip: '手机轻了，人也清爽了。' },
+    { id: 'd36', cat: 'desk', mascot: '🧃', dur: '2 分钟', text: '看看自己水杯里还剩多少水，顺便规划一下今天下午还要喝满几杯。', tip: '多喝水，顺便多跑两趟洗手间。' },
+    { id: 'd37', cat: 'desk', mascot: '🎁', dur: '3 分钟', text: '在备忘录里记下家人或好朋友随口提过想要的东西，下次过节送礼直接封神。', tip: '悄悄当一个超细心的人。' },
+    { id: 'd38', cat: 'desk', mascot: '🌿', dur: '2 分钟', text: '挑一种好养活的桌面小绿植查查养护方法，比如龟背竹、文竹或多肉。', tip: '给工位添一点生机。' },
+    { id: 'd39', cat: 'desk', mascot: '🎧', dur: '4 分钟', text: '听一段雨林、壁炉劈啪声或海浪的白噪音，闭眼休息 2 分钟。', tip: '听觉瞬移大法。' },
+    { id: 'd40', cat: 'desk', mascot: '✨', dur: '2 分钟', text: '把今天已经完成的小事写下来打上勾，欣赏一下自己今天的战绩。', tip: '原来不知不觉已经干了不少啦。' },
+
+    // ==================== 4. 合法走动 (35条) ====================
+    { id: 'k01', cat: 'walk', mascot: '🥤', dur: '3 分钟', text: '拿上杯子去接水，故意走慢一点，顺便在茶水间发十秒钟呆。', tip: '用小一点的杯子，就能合法多走几趟。' },
+    { id: 'k02', cat: 'walk', mascot: '🪟', dur: '2 分钟', text: '走到窗边看一会儿外面的树、云或者路人，让眼睛从屏幕里彻底解脱出来。', tip: '远眺 20 秒，睫状肌会非常感谢你。' },
+    { id: 'k03', cat: 'walk', mascot: '🧘', dur: '2 分钟', text: '站起来伸个大大的懒腰，双手举过头顶十指交叉，把脊柱一节节往上拉直。', tip: '听见关节轻轻响一下特别舒服。' },
+    { id: 'k04', cat: 'walk', mascot: '🚶', dur: '5 分钟', text: '去另一层楼的洗手间，顺便走两段楼梯当今天的基础运动量。', tip: '带薪散步，健康又体面。' },
+    { id: 'k05', cat: 'walk', mascot: '☕', dur: '4 分钟', text: '给自己泡一杯热茶或冲杯咖啡，闻着热气慢悠悠等它凉到刚好能入口。', tip: '捧着热杯子的时候，人会莫名平静。' },
+    { id: 'k06', cat: 'walk', mascot: '🍪', dur: '3 分钟', text: '去茶水间拿点小零食或洗点水果，站着慢慢吃完再回工位坐着。', tip: '站着吃两口，消化好还不犯困。' },
+    { id: 'k07', cat: 'walk', mascot: '🌿', dur: '2 分钟', text: '去看看办公室里的绿植有没有长新叶子，或者顺手给工位小盆栽浇点水。', tip: '和植物待一会儿，眼睛和心情都舒服。' },
+    { id: 'k08', cat: 'walk', mascot: '🦵', dur: '2 分钟', text: '在走廊或茶水间踮脚尖 15 次、甩甩手腕，把久坐攒的僵硬感全抖掉。', tip: '小腿肌肉动一动，血液循环立马变好。' },
+    { id: 'k09', cat: 'walk', mascot: '🚪', dur: '5 分钟', text: '下楼取个快递或去便利店逛一圈，呼吸一下室外的新鲜空气。', tip: '换一口空气，回来像重新开机。' },
+    { id: 'k10', cat: 'walk', mascot: '👀', dur: '2 分钟', text: '闭上眼睛把双手搓热，轻轻敷在眼皮上 30 秒，享受一下温暖的黑暗。', tip: '零成本工位热敷眼罩。' },
+    { id: 'k11', cat: 'walk', mascot: '🙆', dur: '2 分钟', text: '做 5 次“耸肩—停 2 秒—猛然放下”的动作，把肩颈紧绷的结一下子松开。', tip: '很多时候肩膀不知不觉就耸到耳朵边了。' },
+    { id: 'k12', cat: 'walk', mascot: '🤸', dur: '2 分钟', text: '双手在背后交握，慢慢往后伸展扩胸 15 秒，告别含胸驼背的电脑姿势。', tip: '胸腔打开后，呼吸都顺畅多了。' },
+    { id: 'k13', cat: 'walk', mascot: '🦒', dur: '2 分钟', text: '慢慢把头往左倾、再往右倾，各停 10 秒拉伸脖子两侧，千万别用力猛甩。', tip: '温柔对待颈椎，它会陪你很久。' },
+    { id: 'k14', cat: 'walk', mascot: '🖐️', dur: '1 分钟', text: '用力张开五指再握拳，重复 10 次，然后转动手腕放松敲了一天键盘的手。', tip: '预防鼠标手，从这一分钟开始。' },
+    { id: 'k15', cat: 'walk', mascot: '🧼', dur: '3 分钟', text: '去洗手间用温水认真洗把脸或洗洗手，照镜子给自己整理下刘海和衣领。', tip: '清爽一下，精神头立马回来。' },
+    { id: 'k16', cat: 'walk', mascot: '🖨️', dur: '3 分钟', text: '假装去打印机或公共区巡视一圈，顺路绕最大圈子走回自己的座位。', tip: '多走 100 步也是赚到。' },
+    { id: 'k17', cat: 'walk', mascot: '🦶', dur: '2 分钟', text: '扶着桌沿或墙面，单脚抬起转转脚踝，左右各转 10 圈。', tip: '久坐最容易脚踝发僵，动一动超爽。' },
+    { id: 'k18', cat: 'walk', mascot: '🧱', dur: '2 分钟', text: '找一面空墙靠墙站立 1 分钟：后脑勺、肩膀、臀部、脚跟轻轻贴墙，校正体态。', tip: '站完感觉自己长高了两厘米。' },
+    { id: 'k19', cat: 'walk', mascot: '🪟', dur: '2 分钟', text: '去推开或靠近透气的窗户深呼吸 5 口气，让室内憋闷的空气换一换。', tip: '大脑缺氧时，三口新鲜空气胜过半杯咖啡。' },
+    { id: 'k20', cat: 'walk', mascot: '🧴', dur: '2 分钟', text: '站起来给自己倒杯水，顺便滴一滴润眼液，闭眼转转眼球。', tip: '给干涩的双眼补点水。' },
+    { id: 'k21', cat: 'walk', mascot: '🪜', dur: '4 分钟', text: '去消防通道慢悠悠走上一层再走下来，把心率微微抬高一点驱散下午犯困。', tip: '轻度活动比趴着睡醒更提神。' },
+    { id: 'k22', cat: 'walk', mascot: '🗑️', dur: '2 分钟', text: '把工位垃圾桶里的废纸、空杯拿去大垃圾桶倒掉，顺便绕茶水间走一圈。', tip: '顺手把桌面变干净，一举两得。' },
+    { id: 'k23', cat: 'walk', mascot: '🧘', dur: '2 分钟', text: '站着轻轻左右扭转腰部 10 次，手自然垂着轻拍后腰，缓解腰酸。', tip: '久坐党最爱的小动作。' },
+    { id: 'k24', cat: 'walk', mascot: '🫖', dur: '3 分钟', text: '把茶杯认真涮洗干净，重新换一包新茶或加几片柠檬干。', tip: '新泡的一杯茶，像开启下半场。' },
+    { id: 'k25', cat: 'walk', mascot: '👟', dur: '3 分钟', text: '站着办公 3 分钟！哪怕只是站着回两条消息或看一眼文档，给腰椎放个假。', tip: '换个姿势，注意力会重新集中。' },
+    { id: 'k26', cat: 'walk', mascot: '📦', dur: '4 分钟', text: '去前台或快递架看看有没有自己的包裹，没有就顺便看看大堂里的花。', tip: '散步总得找个优雅的借口。' },
+    { id: 'k27', cat: 'walk', mascot: '🌳', dur: '3 分钟', text: '数一数从窗外能看到几棵树、几辆不同颜色的车，让眼睛做个远近焦距切换。', tip: '看远 10 秒再看近 5 秒，超护眼。' },
+    { id: 'k28', cat: 'walk', mascot: '💆', dur: '2 分钟', text: '站起来用指腹轻轻按压太阳穴和后颈风池穴 30 秒，酸胀感散开后超舒服。', tip: '自给自足的工位迷你按摩。' },
+    { id: 'k29', cat: 'walk', mascot: '🥤', dur: '3 分钟', text: '去自助售货机或茶水间逛一圈，挑一样今天想喝的饮品。', tip: '哪怕只是看看有什么新品也挺有趣。' },
+    { id: 'k30', cat: 'walk', mascot: '🧎', dur: '2 分钟', text: '找个安静角落做 5 个慢速半蹲或弓步拉伸，唤醒僵硬的大腿后侧。', tip: '动完腿部暖洋洋的。' },
+    { id: 'k31', cat: 'walk', mascot: '🪑', dur: '2 分钟', text: '检查并微调一下自己的座椅高度、腰靠位置和显示器仰角，让坐姿更舒服。', tip: '坐姿顺了，下午不容易累。' },
+    { id: 'k32', cat: 'walk', mascot: '🌬️', dur: '3 分钟', text: '走到阳台上或一楼门口吹 2 分钟自然风，彻底脱离空调房的恒温环境。', tip: '感受一下真实世界的温度。' },
+    { id: 'k33', cat: 'walk', mascot: '🎵', dur: '3 分钟', text: '戴着耳机在茶水间边听歌边等水烧开，享受三分钟无人打扰的配乐时光。', tip: '生活需要这种小小的电影感。' },
+    { id: 'k34', cat: 'walk', mascot: '🧊', dur: '2 分钟', text: '去冰箱看看有没有自己存的酸奶或水果，没有就顺手看看下午想买点啥放进去。', tip: '给明天的自己留点好吃的。' },
+    { id: 'k35', cat: 'walk', mascot: '🚶', dur: '3 分钟', text: '离开工位时不带手机走 3 分钟，体验一次完全不被屏幕牵着走的自由感。', tip: '不看手机的那三分钟，时间会变慢很多。' },
+
+    // ==================== 5. 放空发呆 (35条) ====================
+    { id: 'f01', cat: 'daydream', mascot: '🍜', dur: '3 分钟', text: '认真规划一下今晚到底吃什么：热汤面、烤肉、轻食，还是回家随便煮点什么。', tip: '民以食为天，摸鱼先想饭。' },
+    { id: 'f02', cat: 'daydream', mascot: '✈️', dur: '5 分钟', text: '脑内模拟一次三天两夜的小旅行，从坐哪班车、住哪家民宿到第一顿吃啥都想一遍。', tip: '去不去另说，做攻略本身就挺爽的。' },
+    { id: 'f03', cat: 'daydream', mascot: '🛋️', dur: '3 分钟', text: '想象一下如果重新布置自己的房间，书桌、地毯、暖光灯和床头柜要怎么摆。', tip: '精神装修，不花一分钱。' },
+    { id: 'f04', cat: 'daydream', mascot: '☁️', dur: '2 分钟', text: '什么也不想，就单纯放空大脑两分钟，允许自己当一块静止的云。', tip: '发呆不是浪费时间，是大脑在后台清缓存。' },
+    { id: 'f05', cat: 'daydream', mascot: '🫧', dur: '2 分钟', text: '做 5 次 4-2-6 慢呼吸：吸气 4 秒，轻停 2 秒，缓缓呼气 6 秒。', tip: '心率降下来，整个人就松弛了。' },
+    { id: 'f06', cat: 'daydream', mascot: '🌌', dur: '3 分钟', text: '随便想想：如果突然多出七天带薪假，第一天从早到晚打算怎么过。', tip: '我先投“睡到自然醒再吃早午餐”一票。' },
+    { id: 'f07', cat: 'daydream', mascot: '🎸', dur: '3 分钟', text: '回忆一次你觉得特别开心、特别松弛的傍晚，把当时的画面和声音再放一遍。', tip: '好记忆是可以反复拿出来取暖的。' },
+    { id: 'f08', cat: 'daydream', mascot: '🏝️', dur: '3 分钟', text: '闭眼想象自己正躺在海边躺椅上，耳边只有海浪声，没有未读消息。', tip: '一分钟精神度假。' },
+    { id: 'f09', cat: 'daydream', mascot: '🐕', dur: '3 分钟', text: '想想如果养一只宠物，要养什么品种、起什么搞笑又可爱的名字。', tip: '光是起名字就能乐两分钟。' },
+    { id: 'f10', cat: 'daydream', mascot: '🎂', dur: '3 分钟', text: '畅想一下今年生日或者下个纪念日想怎么过、想吃什么口味的蛋糕。', tip: '提前给自己安排仪式感。' },
+    { id: 'f11', cat: 'daydream', mascot: '🍿', dur: '2 分钟', text: '回忆一部你看过最多次的电影，想想里面最让你难忘的一句台词。', tip: '经典镜头总能瞬间把人带出工位。' },
+    { id: 'f12', cat: 'daydream', mascot: '🚂', dur: '3 分钟', text: '想象坐在一趟开往海边或雪山的慢火车上，窗外风景一帧帧向后退。', tip: '很适合配上轻音乐一起发呆。' },
+    { id: 'f13', cat: 'daydream', mascot: '☕', dur: '3 分钟', text: '脑内开一家属于自己的小店：咖啡馆、书店还是深夜面馆？店名叫什么？', tip: '不考虑房租和成本，纯享老板梦。' },
+    { id: 'f14', cat: 'daydream', mascot: '🌙', dur: '2 分钟', text: '想想今晚洗完澡钻进被窝前，最想做的那件让幸福感爆棚的小事。', tip: '把夜晚留给真正喜欢的事。' },
+    { id: 'f15', cat: 'daydream', mascot: '🍂', dur: '2 分钟', text: '在脑海里回忆你最喜欢的季节气味：春天的青草、夏天的西瓜、秋天的桂花还是冬天的烤栗子。', tip: '调动嗅觉记忆超级解压。' },
+    { id: 'f16', cat: 'daydream', mascot: '🎧', dur: '3 分钟', text: '安静倾听周围的 5 种细微声音：空调风、键盘声、窗外车流、水杯声……不做评判只聆听。', tip: '这是心理学里超好用的正念接地法。' },
+    { id: 'f17', cat: 'daydream', mascot: '🎨', dur: '2 分钟', text: '环顾四周，快速找出视野里 5 个蓝色的东西和 5 个绿色的东西。', tip: '让紧绷的注意力轻轻松开。' },
+    { id: 'f18', cat: 'daydream', mascot: '🏔️', dur: '3 分钟', text: '想想这辈子最想去亲眼看一次的自然奇观：极光、雪山日照金山还是萤火虫森林。', tip: '把它们放进人生愿望清单。' },
+    { id: 'f19', cat: 'daydream', mascot: '🧸', dur: '2 分钟', text: '回忆小时候放学回家路上最爱买的小零食，味道是不是还记得清清楚楚？', tip: '童年味觉回忆总让人忍不住嘴角上扬。' },
+    { id: 'f20', cat: 'daydream', mascot: '🌈', dur: '2 分钟', text: '数一数最近一周里别人对你的三个善意小瞬间，比如帮你按电梯、递纸巾。', tip: '温和的感恩能让心情亮堂很多。' },
+    { id: 'f21', cat: 'daydream', mascot: '🎲', dur: '3 分钟', text: '脑洞时间：如果突然拥有一种无伤大雅的小超能力（比如永远不堵车、吃不胖），你会选哪个？', tip: '顺便也可以拿去茶水间问问同事。' },
+    { id: 'f22', cat: 'daydream', mascot: '🚴', dur: '2 分钟', text: '想想周末傍晚要不要去公园散步、骑车或者只是买杯冰美式坐在长椅上发呆。', tip: '给周末留一段“什么都不安排”的空白。' },
+    { id: 'f23', cat: 'daydream', mascot: '📖', dur: '3 分钟', text: '回忆一个你很久以前认识但挺有趣的朋友，想想他现在可能在过什么样的生活。', tip: '如果正好想起来，也可以发条问候。' },
+    { id: 'f24', cat: 'daydream', mascot: '🍲', dur: '2 分钟', text: '列出你心目中“火锅必点前三名”和“绝对不点黑名单”。', tip: '认真思考美食是最快乐的放空。' },
+    { id: 'f25', cat: 'daydream', mascot: '🌊', dur: '2 分钟', text: '把眼睛轻轻闭上 60 秒，从 20 慢悠悠倒数到 1，每呼一口气就放松一个身体部位。', tip: '从眉心、下巴、肩膀一路松到指尖。' },
+    { id: 'f26', cat: 'daydream', mascot: '🎭', dur: '3 分钟', text: '想想如果把你最近的生活拍成一部轻喜剧，片名会叫什么？主题曲选哪首？', tip: '用旁观者视角看日常，很多小事都变可爱了。' },
+    { id: 'f27', cat: 'daydream', mascot: '🌻', dur: '2 分钟', text: '想想最近学会的一件小技能或搞懂的一个小道理，给自己悄悄鼓个掌。', tip: '每天都在不知不觉变厉害一点点。' },
+    { id: 'f28', cat: 'daydream', mascot: '🛶', dur: '3 分钟', text: '想象自己坐在一艘飘在湖面上的小船里，随波轻轻晃动，什么日程表都没有。', tip: '短暂把大脑切到飞行模式。' },
+    { id: 'f29', cat: 'daydream', mascot: '🍦', dur: '2 分钟', text: '如果现在有人请你吃全世界任意一种甜品，第一秒冒进脑海的是什么？', tip: '那大概就是你今天最想吃的东西。' },
+    { id: 'f30', cat: 'daydream', mascot: '⏳', dur: '2 分钟', text: '看看右下角的时间，感慨一句“不知不觉今天又过去一大截啦”，然后长舒一口气。', tip: '时间一直在稳稳往前走。' },
+    { id: 'f31', cat: 'daydream', mascot: '🧣', dur: '3 分钟', text: '想想下一季换季的时候，想给自己添置哪件穿起来又舒服又好看的衣服。', tip: '提前构思穿搭很愉悦。' },
+    { id: 'f32', cat: 'daydream', mascot: '🎤', dur: '2 分钟', text: '在脑内小声哼一段你最喜欢的副歌，让节奏感把疲惫冲散一点。', tip: '哼歌真的能刺激迷走神经让人放松。' },
+    { id: 'f33', cat: 'daydream', mascot: '🏡', dur: '3 分钟', text: '想象退休后的理想生活：种花、旅游、打游戏还是每天早起去早市买新鲜蔬果？', tip: '提前给未来的自己画张蓝图。' },
+    { id: 'f34', cat: 'daydream', mascot: '🪐', dur: '2 分钟', text: '发呆想一个完全没答案的问题：猫看人类的时候，到底觉得我们是大型无毛猫还是铲屎机器？', tip: '毫无意义的思考最解压。' },
+    { id: 'f35', cat: 'daydream', mascot: '🕊️', dur: '2 分钟', text: '把下巴微微放松，舌尖离开上颚，你会发现自己刚才一直在无意识咬牙绷着。', tip: '一秒卸下隐形紧张感。' },
+
+    // ==================== 6. 悄悄理顺生活 (35条) ====================
+    { id: 'l01', cat: 'life', mascot: '📦', dur: '2 分钟', text: '查一下快递走到哪儿了，看看今天晚上回家有没有包裹可以拆。', tip: '拆快递是最稳定的日常小确幸。' },
+    { id: 'l02', cat: 'life', mascot: '💬', dur: '3 分钟', text: '给好朋友或家人发条没营养的日常消息，或者分享一个刚看到的搞笑图。', tip: '和喜欢的人说两句话，比喝咖啡管用。' },
+    { id: 'l03', cat: 'life', mascot: '🛒', dur: '4 分钟', text: '整理一下购物车，把已经不想要的东西删掉，顺便看看心仪的降价没。', tip: '删掉不想买的东西，四舍五入省了一笔。' },
+    { id: 'l04', cat: 'life', mascot: '💧', dur: '1 分钟', text: '现在立刻喝完半杯温水，顺手涂个润唇膏或护手霜。', tip: '先把自己的体感照顾舒服。' },
+    { id: 'l05', cat: 'life', mascot: '💇', dur: '3 分钟', text: '顺手把一直拖着的小事约了：理发、洗牙、体检或者给家里补货日用品。', tip: '利用碎片时间搞定生活琐事，下班更自由。' },
+    { id: 'l06', cat: 'life', mascot: '📸', dur: '4 分钟', text: '翻一翻手机相册，删掉二十张模糊的废片或过期的取件码截图，腾点空间。', tip: '顺便还能重温几张以前拍的好看照片。' },
+    { id: 'l07', cat: 'life', mascot: '📚', dur: '3 分钟', text: '把收藏夹里吃灰的文章翻出一篇看两段，看不进去就果断取消收藏。', tip: '给信息囤积症减减负。' },
+    { id: 'l08', cat: 'life', mascot: '🧾', dur: '3 分钟', text: '随手记一下这两天的零散开销，或者把电子发票顺手归个档。', tip: '小事清完，月底不用抓狂。' },
+    { id: 'l09', cat: 'life', mascot: '🧻', dur: '2 分钟', text: '想想家里抽纸、洗衣液、牙膏有没有快用完的，顺手放进买菜/超市购物车。', tip: '避免回家发现刚好用完的尴尬。' },
+    { id: 'l10', cat: 'life', mascot: '💳', dur: '2 分钟', text: '检查一下手机里有没有悄悄自动续费但早就不用的会员，果断关掉省钱！', tip: '取消一个不用的订阅，瞬间赚回两杯奶茶。' },
+    { id: 'l11', cat: 'life', mascot: '🌙', dur: '2 分钟', text: '给自己定个今晚早点睡觉的小约定，比如把手机充电线放到离床远一点的地方。', tip: '睡饱了明天摸鱼都更有精神。' },
+    { id: 'l12', cat: 'life', mascot: '📞', dur: '2 分钟', text: '给爸妈发张今天拍的天空或午饭照片，顺便问一句他们今天吃啥了。', tip: '简简单单两句话，他们会开心很久。' },
+    { id: 'l13', cat: 'life', mascot: '🦷', dur: '2 分钟', text: '看看上次洗牙或者换牙刷是什么时候，满三个月就顺手下单新刷头。', tip: '精致生活藏在这些小细节里。' },
+    { id: 'l14', cat: 'life', mascot: '💊', dur: '1 分钟', text: '如果平时有在吃维生素、鱼油或益生菌，检查一下今天吃了没。', tip: '好好爱惜身体才是头等大事。' },
+    { id: 'l15', cat: 'life', mascot: '🔋', dur: '1 分钟', text: '看看手机、耳机和充电宝的电量，顺手给快没电的设备插上电。', tip: '防止下班路上耳机没电的悲剧。' },
+    { id: 'l16', cat: 'life', mascot: '🥗', dur: '3 分钟', text: '顺手下单一点水果、酸奶或蔬菜，定时下班后送到家门口。', tip: '到家就能吃上新鲜的，幸福感拉满。' },
+    { id: 'l17', cat: 'life', mascot: '🎫', dur: '3 分钟', text: '看看最近本城有没有想看的展览、演出、脱口秀或者电影早鸟票。', tip: '给生活加一点新鲜体验。' },
+    { id: 'l18', cat: 'life', mascot: '🏦', dur: '2 分钟', text: '把卡里零碎的几百块余钱转进稳健理财或攒钱小金库，感受资产稳步+1。', tip: '积少成多的感觉特别踏实。' },
+    { id: 'l19', cat: 'life', mascot: '🧹', dur: '2 分钟', text: '把微信里那些常年红点但根本不看的订阅号折叠或取关 5 个。', tip: '消灭小红点，视觉清净一大半。' },
+    { id: 'l20', cat: 'life', mascot: '📅', dur: '2 分钟', text: '翻一下日历，确认未来两周有没有亲友生日、缴费日或预约事项。', tip: '提前看到心里不慌。' },
+    { id: 'l21', cat: 'life', mascot: '🕶️', dur: '2 分钟', text: '摘下眼镜用镜布把镜片认真擦干净，戴上瞬间感觉世界开启了 4K 高清。', tip: '原来不是我视力下降，是镜片脏了。' },
+    { id: 'l22', cat: 'life', mascot: '👟', dur: '3 分钟', text: '想想今晚下班要不要提前一站下车走回家，凑个轻松的 6000 步。', tip: '走路吹风顺便消化晚饭，超舒服。' },
+    { id: 'l23', cat: 'life', mascot: '🍽️', dur: '2 分钟', text: '看看这周想约哪位老朋友吃顿饭，现在就发条消息把时间敲定吧。', tip: '有期待的饭局会让整周都亮起来。' },
+    { id: 'l24', cat: 'life', mascot: '🧳', dur: '3 分钟', text: '整理一份“短途出差/旅行万能打包清单”存在备忘录里，以后出门直接打勾。', tip: '一次整理，永久省心。' },
+    { id: 'l25', cat: 'life', mascot: '🔑', dur: '2 分钟', text: '把常用的快递地址、发票抬头整理在输入法快捷短语里，以后填表快三倍。', tip: '省下来的时间全用来喝茶。' },
+    { id: 'l26', cat: 'life', mascot: '🧼', dur: '2 分钟', text: '给手机壳、工牌卡套擦个澡，顺手把包里积攒的旧小票全清理出来。', tip: '包包瞬间轻了不少。' },
+    { id: 'l27', cat: 'life', mascot: '🌧️', dur: '1 分钟', text: '确认一下工位抽屉里有没有备用雨伞、纸巾、创可贴或小饼干。', tip: '关键时刻它们都是救星。' },
+    { id: 'l28', cat: 'life', mascot: '📖', dur: '3 分钟', text: '挑一本一直想读的书加入借阅单或购物车，顺便看看目录提提兴致。', tip: '买书如山倒，看一页算一页。' },
+    { id: 'l29', cat: 'life', mascot: '🏃', dur: '2 分钟', text: '选一个今晚睡前可以跟着做的 10 分钟拉伸视频先收藏起来。', tip: '今晚做完睡觉肯定特别香。' },
+    { id: 'l30', cat: 'life', mascot: '☕', dur: '2 分钟', text: '算算工位上的咖啡豆、茶包还够喝几天，快见底的话顺手补个货。', tip: '口粮不断档，心里才踏实。' },
+    { id: 'l31', cat: 'life', mascot: '🪴', dur: '2 分钟', text: '给家里的电费、水费或话费余额看一眼，省得哪天突然停机手忙脚乱。', tip: '两分钟换一个月安心。' },
+    { id: 'l32', cat: 'life', mascot: '🎁', dur: '2 分钟', text: '看看外卖软件、咖啡软件里有没有快过期的优惠券或积分，能薅就别浪费。', tip: '顺手省下一杯拿铁钱。' },
+    { id: 'l33', cat: 'life', mascot: '🎵', dur: '2 分钟', text: '把手机铃声或闹钟换一个没那么刺耳、更温柔一点的音乐。', tip: '每天早上醒来心情都会好一点。' },
+    { id: 'l34', cat: 'life', mascot: '🖼️', dur: '3 分钟', text: '挑三张最近拍得最满意的照片，存进手机的“高光相册”里。', tip: '低落的时候翻开看，立刻回血。' },
+    { id: 'l35', cat: 'life', mascot: '🌟', dur: '2 分钟', text: '想想今天下班后可以给自己什么不用花大钱的小奖励：一杯热饮、早睡一小时或一集好剧。', tip: '认真哄自己开心是一辈子的手艺。' }
+  ],
+
+  // ==================== 奇怪的冷知识 (45条) ====================
+  trivia: [
+    { id: 'tr01', tag: '自然', icon: '🐙', title: '章鱼有 3 颗心脏、9 个大脑，血还是蓝色的', body: '章鱼两颗心脏负责给鳃供血，一颗给全身供血；除了主脑外，8 条触手各有一个迷你神经节。更奇妙的是，它游泳时负责全身供血的那颗心脏会暂停跳动，所以章鱼更爱爬着走——因为游泳太累了。' },
+    { id: 'tr02', tag: '植物', icon: '🍌', title: '草莓不是浆果，香蕉和西瓜反而是浆果', body: '植物学里“浆果”必须由单个子房发育而成且种子在果肉内部。按这个标准，香蕉、西瓜、番茄、茄子都是货真价实的浆果，而草莓、树莓其实是“聚合果”。' },
+    { id: 'tr03', tag: '历史', icon: '🏛️', title: '牛津大学比阿兹特克帝国的历史还要古老', body: '牛津大学早在公元 1096 年左右就已经开始授课，而阿兹特克帝国的首都特诺奇蒂特兰直到 1325 年才建立，晚了足足两百多年。' },
+    { id: 'tr04', tag: '自然', icon: '🦦', title: '海獭睡觉时会手牵手，怕被水冲散', body: '海獭喜欢仰面漂在海面上睡觉，为了防止一觉醒来飘得天各一方，它们会互相牵着爪子，或者一起扯一条海带把自己裹成一团。' },
+    { id: 'tr05', tag: '日常', icon: '🍯', title: '纯正的天然蜂蜜几乎永远不会变质', body: '蜂蜜含水量极低、呈酸性且含天然抑菌成分，细菌很难在里面生存。考古学家在三千多年前的古埃及古墓里挖出的蜂蜜，检测后依然可以食用。' },
+    { id: 'tr06', tag: '宇宙', icon: '🚀', title: '宇宙闻起来有点像烤焦的牛排和热金属', body: '虽然真空不能直接闻，但宇航员太空行走回到气闸舱摘下头盔后，普遍表示太空服表面附着着一种类似炙烤牛排、焊接金属和火药混合的奇特气味。' },
+    { id: 'tr07', tag: '动物', icon: '🐄', title: '奶牛有自己的“闺蜜”，分开会焦虑', body: '动物行为学研究发现，奶牛会和特定同伴建立亲密关系。和好朋友待在一起时它们心率更平稳；如果被迫分开，压力激素会明显升高。' },
+    { id: 'tr08', tag: '人体', icon: '🧠', title: '大脑自己其实感觉不到疼痛', body: '大脑负责处理全身的痛觉信号，但大脑组织本身并没有痛觉感受器。我们平时觉得“头痛”，其实是周围的血管、脑膜、神经或头皮肌肉在发出信号。' },
+    { id: 'tr09', tag: '自然', icon: '☁️', title: '一朵普通白云的重量大约等于 100 头大象', body: '一朵典型的积云体积庞大，里面悬浮着无数微小水滴，总重量可达约 500 吨。它之所以掉不下来，是因为水滴极小且被上升暖气流稳稳托着。' },
+    { id: 'tr10', tag: '动物', icon: '🦈', title: '鲨鱼在地球上出现得比树木还早', body: '最早的鲨鱼化石距今约 4 亿多年，而地球上最早的树木大约出现在 3.5 亿年前。换句话说，鲨鱼连土星光环形成前后的天空都可能“见过”。' },
+    { id: 'tr11', tag: '日常', icon: '🫧', title: '泡泡纸最初是作为“立体墙纸”发明的', body: '1957 年两位工程师把两层浴帘压在一起，想卖作时尚 3D 墙纸，结果根本没人买；后来又试过当温室隔热膜，最后才意外在快递包装界封神。' },
+    { id: 'tr12', tag: '动物', icon: '🦘', title: '袋鼠几乎不会往后退着走', body: '由于强壮的尾巴和特殊的腿部结构，袋鼠和鸸鹋都很难倒退行走。澳大利亚把这两种动物画在国徽上，也象征着“永远向前，绝不后退”。' },
+    { id: 'tr13', tag: '地理', icon: '❄️', title: '南极洲其实是世界上最大的沙漠', body: '“沙漠”的定义看降水量而不是看热不热。南极洲内陆年降水量极低，比很多热带沙漠还干燥，只是落下的一点点雪常年不化才堆成了冰盖。' },
+    { id: 'tr14', tag: '动物', icon: '🦩', title: '火烈鸟天生其实是灰白色的', body: '刚出生的火烈鸟羽毛灰扑扑的，它们标志性的粉红色全靠常年吃富含类胡萝卜素的藻类和卤虫一点点“吃”出来的。' },
+    { id: 'tr15', tag: '日常', icon: '🍿', title: '人类几千年前就已经在吃爆米花了', body: '秘鲁和墨西哥的考古遗址中发现了距今超过 5000 年的爆米花残骸，古人把特定硬粒玉米放在滚烫的沙子或陶锅里就能听见噼啪作响。' },
+    { id: 'tr16', tag: '人体', icon: '👃', title: '你两只鼻孔其实在轮班工作', body: '人类存在“鼻周期”：每隔几小时，左右鼻孔的通气量会自动交替切换，一侧主通气，另一侧稍微收缩休息并更好捕捉不同挥发速度的气味分子。' },
+    { id: 'tr17', tag: '宇宙', icon: '🪐', title: '金星上的一天比金星上的一年还长', body: '金星自转特别慢（还是倒着转的），自转一圈需要约 243 个地球日，而它绕太阳公转一圈只要约 225 个地球日。' },
+    { id: 'tr18', tag: '动物', icon: '🐧', title: '企鹅求婚时会送对方一颗最圆滑的小石子', body: '阿德利企鹅和巴布亚企鹅筑巢很需要鹅卵石，雄企鹅会翻找半天挑一颗最漂亮圆润的石头送给心仪对象，对方收下并放进巢里就算答应了。' },
+    { id: 'tr19', tag: '语言', icon: '💬', title: 'Emoji 的诞生其实和 1999 年的传呼机/手机天气图标有关', body: '“Emoji”源自日语“绘文字”（e = 图画，moji = 文字），最早由日本设计师栗田穣崇设计，最初只有 176 个 12×12 像素的小图标。' },
+    { id: 'tr20', tag: '自然', icon: '🍄', title: '从基因来看，蘑菇和人类的亲缘关系比和植物更近', body: '真菌既不是动物也不是植物，在演化树上，真菌和动物大约在十多亿年前才分家，比植物分家晚得多——所以蘑菇更像是人类的远房表亲。' },
+    { id: 'tr21', tag: '动物', icon: '🐿️', title: '松鼠每年会忘记自己埋下的大半坚果，顺手种出大片森林', body: '松鼠虽然记性不错，但埋的坚果实在太多，相当一部分会彻底忘掉位置，第二年春天这些被遗忘的种子就悄悄发芽长成大树了。' },
+    { id: 'tr22', tag: '日常', icon: '🍟', title: '薯片包装袋里鼓鼓的气体不是空气，而是氮气', body: '充入食品级氮气既能防压碎，又能隔绝氧气防止油脂氧化哈喇。所以买薯片时，那些“空气”其实是在保护薯片脆度。' },
+    { id: 'tr23', tag: '人体', icon: '👅', title: '每个人的舌纹和指纹一样都是独一无二的', body: '舌头表面的形状、沟纹和乳突分布因人而异，理论上也能做生物识别，只是平时没人愿意对着打卡机伸舌头。' },
+    { id: 'tr24', tag: '动物', icon: '🐝', title: '蜜蜂能认出人类的脸', body: '虽然蜜蜂大脑只有芝麻大小，但实验证明它们能像拼图一样记住人脸的五官相对位置，甚至在拿糖水奖励训练后准确认出特定照片。' },
+    { id: 'tr25', tag: '历史', icon: '🥫', title: '铁皮罐头比开罐器早发明了将近 50 年', body: '1810 年铁皮罐头就问世了，但专用开罐器直到 1858 年才出现。那半个世纪里，人们吃罐头全靠凿子、锤子和刺刀硬撬。' },
+    { id: 'tr26', tag: '自然', icon: '⚡', title: '闪电的温度大约是太阳表面温度的 5 倍', body: '一道闪电核心温度可达约 30,000°C，而太阳表面温度大约是 5,500°C。周围空气瞬间剧烈膨胀，就发出了我们听见的雷声。' },
+    { id: 'tr27', tag: '动物', icon: '🐱', title: '成年猫几乎只对人类“喵喵叫”', body: '小猫会向猫妈妈喵喵求助，但成年猫之间主要靠气味、姿势和低吼沟通；它们保留“喵喵叫”，基本是专门用来指挥和撒娇人类的专属外语。' },
+    { id: 'tr28', tag: '宇宙', icon: '💎', title: '海王星和天王星深处可能在下“钻石雨”', body: '在这两颗冰巨星内部极高温度与压强下，甲烷分子里的碳原子会被压缩结晶成钻石，像雨点一样往星球深处坠落。' },
+    { id: 'tr29', tag: '人体', icon: '📏', title: '你早上刚起床时，比晚上临睡前高 1～2 厘米', body: '白天站立和坐着时，重力会把脊柱椎间盘里的水分微微压扁；晚上平躺睡觉时椎间盘重新吸水回弹，所以清晨是你一天中最高的时候。' },
+    { id: 'tr30', tag: '动物', icon: '🐬', title: '海豚会给自己和同伴起专属“名字”', body: '每只宽吻海豚都会发展出一套独一无二的“签名哨声”，就像名字一样。当别的海豚模仿它的哨声时，它真的会转头回应。' },
+    { id: 'tr31', tag: '日常', icon: '🥕', title: '最早被广泛种植的胡萝卜其实是紫色和黄色的', body: '橙色胡萝卜大约是 17 世纪荷兰农学家为了致敬奥兰治王室（Orange）不断选育推广出来的，后来因为又甜又好看直接称霸全球餐桌。' },
+    { id: 'tr32', tag: '动物', icon: '🦥', title: '树懒游泳的速度比在陆地上爬快三倍', body: '树懒在地面上慢得像开了 0.1 倍速，但一下水就变身淡定泳将，而且它能靠极低的新陈代谢在水下屏气长达 40 分钟。' },
+    { id: 'tr33', tag: '地理', icon: '🌊', title: '马里亚纳海沟比珠穆朗玛峰的高度还深 2 公里', body: '如果把海拔 8,848 米的珠穆朗玛峰整个放进约 11,000 米深的挑战者深渊，峰顶距离海面还有两千多米海水。' },
+    { id: 'tr34', tag: '人体', icon: '👀', title: '人眼其实无法自己平滑地左右慢扫，除非盯着移动物体', body: '你可以试试让眼睛从左到右缓慢匀速扫过空白墙面，它其实是在一下下跳跃（眼跳）；但只要盯着自己慢慢移动的手指，眼球就能丝滑跟踪。' },
+    { id: 'tr35', tag: '日常', icon: '☕', title: '咖啡豆其实不是豆子，而是水果的果核', body: '咖啡树结的果实叫“咖啡樱桃”，成熟时红彤彤的。我们烘培研磨的咖啡豆，其实是剥掉果肉后里面的两瓣种子。' },
+    { id: 'tr36', tag: '动物', icon: '🦆', title: '袋熊拉出来的便便是方方正正的立方体', body: '澳大利亚袋熊肠道末端的弹性不均匀，能把粪便塑造成规整的小方块，方便堆在石头上标记领地而不会到处滚走。' },
+    { id: 'tr37', tag: '科学', icon: '🧊', title: '在特定条件下，热水结冰有时比冷水更快', body: '这叫“姆潘巴效应”，1963 年由一位坦桑尼亚中学生做冰淇淋时重新引起科学界关注，涉及蒸发、对流与过冷等多种因素。' },
+    { id: 'tr38', tag: '动物', icon: '🐦', title: '乌鸦不仅会记仇，还会把你的长相告诉同伴', body: '实验人员戴着特定面具抓过乌鸦后，哪怕过几年再戴同一张面具走过校园，连没见过他的年轻乌鸦都会一起俯冲抗议。' },
+    { id: 'tr39', tag: '日常', icon: '🍫', title: '白巧克力里其实一点可可粉都没有', body: '白巧克力用的是从可可豆中榨出来的可可脂，加上牛奶和糖制成，所以没有黑巧克力的苦味和棕色。' },
+    { id: 'tr40', tag: '人体', icon: '🦴', title: '婴儿出生时大约有 300 块骨头，长大后只剩 206 块', body: '并不是骨头丢了，而是随着成长，许多原本分开的软骨和小骨头（比如颅骨和骶骨）会逐渐融合长成一块坚固的大骨头。' },
+    { id: 'tr41', tag: '动物', icon: '🦋', title: '蝴蝶是用脚来品尝味道的', body: '蝴蝶脚上长着化学味觉感受器，所以它们落在叶子或花朵上踩一踩，就能立刻知道这片叶子甜不甜、适不适合产卵。' },
+    { id: 'tr42', tag: '宇宙', icon: '🌙', title: '月球每年正以约 3.8 厘米的速度悄悄远离地球', body: '大概和人类指甲一年长长的速度差不多。因为潮汐摩擦消耗了地球自转能量，推动月球轨道一点点向外挪动。' },
+    { id: 'tr43', tag: '自然', icon: '🎋', title: '竹子在分类学上其实是世界上最高大的“草”', body: '竹子属于禾本科，和水稻、小麦、草坪是近亲，只是长出了木质化的空心茎，最快品种一天能长高接近一米。' },
+    { id: 'tr44', tag: '日常', icon: '🧻', title: '最早的自动贩卖机出现在两千年前的古埃及', body: '古希腊发明家希罗在亚历山大港神庙里设计了一台机器：往投币口丢一枚硬币，杠杆压下就会流出一份圣水，用来防止有人一次舀太多。' },
+    { id: 'tr45', tag: '动物', icon: '🐘', title: '大象是少数几乎不会跳起来的哺乳动物', body: '成年大象体重太大、腿骨结构更适合稳稳承重而不是蓄力起跳，不过它们快走起来速度依然能轻松超过普通人慢跑。' }
+  ],
+
+  // ==================== 工作心理学 (35条) ====================
+  psychology: [
+    { id: 'p01', tag: '减负', icon: '🧩', title: '蔡格尼克效应（Zeigarnik Effect）', body: '大脑对“没做完的事”记忆比“做完的事”深刻得多，这会让你下班后依然感觉后台挂着程序、隐隐焦虑。', action: '下班前花 1 分钟把没做完的事写下“明天第一步做什么”，大脑就会把它归档，今晚安心放空。' },
+    { id: 'p02', tag: '精力', icon: '🔋', title: '决策疲劳（Decision Fatigue）', body: '人每天的意志力和做决定的额度是有限的。下午觉得不想干活，往往不是懒，而是上午已经做完了太多细碎选择。', action: '把需要做复杂判断的事尽量放上午，下午多安排流程明确、不需要纠结的小任务。' },
+    { id: 'p03', tag: '休息', icon: '🧘', title: '微休息效应（Micro-breaks）', body: '多项职场研究表明，每 45 分钟进行 2～5 分钟的起身走动、远眺或轻松闲聊，比硬撑两小时再长休更能保持清醒和愉悦感。', action: '用好上面的 45 分钟伸懒腰提醒，到点就理直气壮地离开屏幕两分钟。' },
+    { id: 'p04', tag: '专注', icon: '🔄', title: '注意力残留（Attention Residue）', body: '刚从 A 任务切到 B 任务时，一部分大脑带宽其实还黏在 A 任务上。频繁在十个窗口间横跳，最容易让人什么都没干完却累得半死。', action: '回复完消息后把聊天窗口最小化 20 分钟，一次只开 1 个主任务窗口。' },
+    { id: 'p05', tag: '心态', icon: '🔦', title: '聚光灯效应（Spotlight Effect）', body: '我们常常高估别人对自己的关注度，以为刚才开会说秃噜嘴或摸了两分钟鱼全公司都盯着看——其实大家满脑子都在想自己的事。', action: '发生小尴尬时默念一句：“三分钟后除了我没人记得”，瞬间释怀。' },
+    { id: 'p06', tag: '启动', icon: '🚀', title: '5 分钟启动法则', body: '拖延症最难的从来不是做事本身，而是“开始”那一秒的心理阻力。一旦动起来，大脑会迅速进入习惯轨道，阻力大幅下降。', action: '面对不想碰的大活，告诉自己“我就只建个文档写 5 分钟，写完就摸鱼”，往往写着写着就顺了。' },
+    { id: 'p07', tag: '效率', icon: '⏳', title: '帕金森定律（Parkinson’s Law）', body: '工作会自动膨胀，直到占满你为它分配的所有时间。给一件普通任务留一整天，它真的会磨蹭到下班。', action: '给烦人的杂活设一个 20 分钟限时，逼自己先出个 60 分初稿，比死磕 100 分轻松得多。' },
+    { id: 'p08', tag: '恢复', icon: '🌿', title: '注意力恢复理论（ART）', body: '持续盯屏幕消耗的是“定向注意力”；而看窗外的树、云、流水调用的是“柔和无意识注意”，能让疲惫的前额叶迅速回血。', action: '累的时候别刷高刺激短视频，看窗外发呆 1 分钟恢复效果更好。' },
+    { id: 'p09', tag: '边界', icon: '🚪', title: '心理脱离（Psychological Detachment）', body: '下班后能不能真正恢复精力，关键不在玩了多久，而在于有没有在心理上彻底从“工作角色”切换出来。', action: '给自己设一个固定的下班切换仪式：关电脑、深呼吸、换一首下班歌单，告诉大脑“今日已打烊”。' },
+    { id: 'p10', tag: '情绪', icon: '🏷️', title: '情绪命名法（Affect Labeling）', body: '脑成像研究显示，当你用具体词语说出自己的感受（比如“我有点烦躁/有点缺觉”），杏仁核的紧张反应会立刻下降。', action: '觉得状态不对时，别硬逼自己开心，诚实认领一句“我现在有点累了，先歇 3 分钟”。' },
+    { id: 'p11', tag: '沟通', icon: '🪞', title: '变色龙效应（Chameleon Effect）', body: '人们会无意识地对姿态、语气与自己同频的人产生亲近感，这也是职场里轻松拉近距离的小秘密。', action: '和同事聊天时保持自然放松的节奏，对方说话慢你也慢一点，沟通会特别顺畅。' },
+    { id: 'p12', tag: '自我', icon: '🎭', title: '冒充者综合征（Imposter Syndrome）', body: '很多很优秀的人会莫名担心“我其实没那么厉害，只是运气好”。其实这恰恰说明你对自己有高要求，并不是真的不行。', action: '建一个“夸夸与成就文件夹”，把别人的好评和自己搞定的难题存进去，偶尔翻看回血。' },
+    { id: 'p13', tag: '体验', icon: '📈', title: '峰终定律（Peak-End Rule）', body: '人对一整天的记忆，主要由“情绪最高点”和“结尾那一刻”决定，而不是每一分钟的平均值。', action: '哪怕白天有点平淡，下班前做一件顺手爽快的小事，或者晚上吃顿喜欢的，一整天回忆都会变甜。' },
+    { id: 'p14', tag: '动力', icon: '🎯', title: '最小进展原则（Progress Principle）', body: '哈佛研究追踪上万份工作日记后发现：让人上班最开心的不是大奖金，而是“今天在有意义的小事上推进了一点点”。', action: '把大目标拆成“发一封邮件”“整理一列数据”这种微小颗粒，每划掉一项大脑都会分泌多巴胺。' },
+    { id: 'p15', tag: '社交', icon: '🤝', title: '弱连接幸福感（Weak Ties）', body: '心理学发现，茶水间随口寒暄两句、电梯里互相点个头这类“轻社交”，居然能显著提升当天的归属感和好心情。', action: '倒水时顺手和同事聊两句天气或水果，成本极低但情绪收益超高。' },
+    { id: 'p16', tag: '认知', icon: '🌀', title: '认知卸载（Cognitive Offloading）', body: '大脑是用来思考的，不是用来当移动硬盘死记硬背的。脑子里同时记 5 件事时，人会莫名感到胸闷。', action: '脑子里冒出任何杂念（比如“回家买盐”“待会回消息”），立刻甩到便签纸上清空内存。' },
+    { id: 'p17', tag: '效率', icon: '🍅', title: '超昼夜节律（Ultradian Rhythm）', body: '人体白天和晚上一样，也遵循大约 90 分钟的专注—低谷周期，前半段高效、后半段自然回落，这是生理规律不是退步。', action: '顺应节律：清醒时攻难点，低谷期就用来回常规消息、整理文件或安心摸鱼。' },
+    { id: 'p18', tag: '心态', icon: '⚖️', title: '满意者 vs 最大化者（Satisficer vs Maximizer）', body: '事事追求“最优解”的最大化者往往更焦虑；而做到“足够好就果断收手”的满意者，幸福感和长期产出反而更高。', action: '问自己一句：“这件事做到 80 分是不是已经完全够用了？”——大多数时候答案都是是的。' },
+    { id: 'p19', tag: '协作', icon: '🙏', title: '富兰克林效应（Ben Franklin Effect）', body: '人们往往会更喜欢那些曾经接受过自己小小帮助的人。恰当地请教一个小问题，不仅能解决卡点，还能自然拉近关系。', action: '遇到小疑问大大方方请教一句，事后真诚反馈一句“太管用了，谢谢！”。' },
+    { id: 'p20', tag: '心态', icon: '🛡️', title: '控制二分法（Dichotomy of Control）', body: '把精力花在自己能控制的事上（自己的节奏、休息、表达），对控制不了的事（天气、别人临时改主意）少做情绪对抗。', action: '烦躁时画条线：左边界定“我能改的”，右边放“管不了的”，只处理左边。' },
+    { id: 'p21', tag: '疲劳', icon: '😵', title: '情绪劳动损耗（Emotional Labor）', body: '有时候明明没干多少体力活却特别累，是因为一整天都在保持礼貌、微笑、照顾多方情绪——这同样消耗大量脑力。', action: '高频沟通结束后，给自己留 5 分钟“不说话静音时间”，把社交电量充回来。' },
+    { id: 'p22', tag: '专注', icon: '🌊', title: '心流窗口（Flow Channel）', body: '任务太简单会无聊，太难会焦虑；只有当难度刚好比你现有能力高出 4% 左右时，最容易进入忘我又爽快的心流状态。', action: '无聊的重复活可以给自己加个小挑战（比如试试新快捷键），太难的活先拆出最容易的一小块。' },
+    { id: 'p23', tag: '决策', icon: '⚓', title: '锚定效应（Anchoring Effect）', body: '人们做判断时很容易被最先看到的数字或信息牵着走，不管是估工期还是谈排期都一样。', action: '估工作时间时，先在心里加上 30% 的缓冲余量再报，既从容又靠谱。' },
+    { id: 'p24', tag: '习惯', icon: '🔗', title: '习惯叠加（Habit Stacking）', body: '想养成一个好习惯，最好的方式不是靠意志力硬记，而是把它绑在一个你每天必做的旧动作后面。', action: '比如“每次接完水回工位前，顺手看窗外 20 秒”，完全不用费脑就能自动执行。' },
+    { id: 'p25', tag: '环境', icon: '🪴', title: '环境心理暗示（Environmental Cues）', body: '杂乱的视觉环境会持续向大脑发送“还有一堆未完成事项”的隐性压力信号，悄悄抬高皮质醇。', action: '花 2 分钟把桌面上跟当前无关的杂物收进抽屉，思路会立刻安静下来。' },
+    { id: 'p26', tag: '偏误', icon: '📉', title: '计划谬误（Planning Fallacy）', body: '人类天生容易盲目乐观地低估一件事需要的时间，然后因为没按时做完而自责——其实这是全人类共有的大脑出厂 bug。', action: '每天只列 3 件“核心必做”，做完就给自己算满分，别写 15 条清单折磨自己。' },
+    { id: 'p27', tag: '心态', icon: '🎈', title: '心理距离效应（Self-Distancing）', body: '遇到纠结的事，用第三人称视角想一想“如果我的好朋友遇到这事，我会怎么劝他？”，往往立刻变得清醒又温柔。', action: '像安慰好朋友那样安慰偶尔疲惫的自己。' },
+    { id: 'p28', tag: '沟通', icon: '☀️', title: '三明治以外的“具体赞美”', body: '泛泛地说“你真厉害”很容易被当成客套，但指出一个具体小细节（比如“你那个表格配色真清爽”），对方会真心高兴一整天。', action: '今天找机会真诚夸同事一个具体的小优点吧。' },
+    { id: 'p29', tag: '休息', icon: '☕', title: '咖啡因小睡（Coffee Nap）', body: '咖啡因大约需要 20 分钟才在大脑起效。喝完咖啡立刻闭眼小憩 15 分钟，醒来时腺苷刚清掉一半，咖啡因正好无缝接班。', action: '午后特别困时可以试试这招，比硬撑有效得多。' },
+    { id: 'p30', tag: '心理', icon: '🌱', title: '成长型思维的小开关（Yet 的力量）', body: '在“我不会这个”后面加两个字——“暂时”，大脑的防御状态就会切换到探索状态，焦虑感瞬间减半。', action: '把“这事太难了”换成“我暂时还没找到顺手的路子”。' },
+    { id: 'p31', tag: '效率', icon: '📦', title: '批量处理（Task Batching）', body: '把零碎的同类小事（回邮件、报销、确认消息）打包在固定 15 分钟里一口气清完，比零星被打断一整天省心得多。', action: '每天选上午和下午各 15 分钟当“杂事清理时间”。' },
+    { id: 'p32', tag: '情绪', icon: '😊', title: '具身认知（Embodied Cognition）', body: '身体姿势和情绪是双向影响的：含胸缩肩会放大无力感，而抬头挺胸、微微舒展眉心能反过来向大脑发送“我很稳”的信号。', action: '觉得提不起劲时，先把椅背调正、伸展一下肩膀试试。' },
+    { id: 'p33', tag: '心理', icon: '💎', title: '宜家效应（IKEA Effect）', body: '人们会对自己亲手参与整理、布置或微调过的东西产生更强的好感和掌控感。', action: '把自己的工位角落、电脑壁纸或快捷键调成你最顺手的样子，上班舒适度会悄悄提升。' },
+    { id: 'p34', tag: '认知', icon: '🔍', title: '负面偏差（Negativity Bias）', body: '为了生存，人类大脑天生对一条差评的敏感度远高于十条好评。下班复盘时，我们总容易只记住一件不顺的小事。', action: '每天下班前刻意想一件今天很顺心的小事，手动平衡大脑的出厂偏差。' },
+    { id: 'p35', tag: '睡眠', icon: '🌙', title: '报复性熬夜心理', body: '白天感觉时间不属于自己，晚上就忍不住刷手机补偿自由，结果第二天更困更累。', action: '在白天就堂堂正正留出几段属于自己的“高质量微摸鱼”，晚上反而更容易心满意足早点睡。' }
+  ],
+
+  // 45分钟伸懒腰随机提示（同样只出现姓名，无标签）
+  stretchActions: [
+    '起来伸个大懒腰！顺便去给魁哥倒杯茶，自己也接半杯温水',
+    '起来走两步！去问问鑫今天带了啥水果，顺便活动下腿脚',
+    '久坐提醒：喊上贵梁去茶水间溜达一圈，舒展下肩颈',
+    '站起来扩个胸、看看窗外 20 秒，顺便去和巍或齐齐打个招呼',
+    '起身倒杯水！路过周兵聊两句，顺手给军超点个头打招呼',
+    '站起来把双手举过头顶拉直脊柱，甩甩手腕再坐下继续摸鱼',
+    '做 5 次耸肩再放松的动作，顺便去窗边远眺 20 秒让眼睛歇会儿',
+    '原地踮踮脚尖 15 次，去茶水间洗洗杯子顺便溜达两分钟'
+  ],
+
+  // 常用城市快捷选项（Open-Meteo 坐标）
+  presetCities: [
+    { name: '北京', lat: 39.9042, lon: 116.4074 },
+    { name: '上海', lat: 31.2304, lon: 121.4737 },
+    { name: '广州', lat: 23.1291, lon: 113.2644 },
+    { name: '深圳', lat: 22.5431, lon: 114.0579 },
+    { name: '杭州', lat: 30.2741, lon: 120.1551 },
+    { name: '成都', lat: 30.5728, lon: 104.0668 },
+    { name: '武汉', lat: 30.5928, lon: 114.3055 },
+    { name: '沈阳', lat: 41.8057, lon: 123.4315 }
+  ]
+};
+
+</script>
+  <script>
+    (function () {
+      const DATA = window.WORK_APP_DATA;
+      if (!DATA) {
+        alert('未加载到 data.js，请确保 index.html 与 data.js 在同一目录。');
+        return;
+      }
+
+      const STORAGE_KEY = 'bj_moyu_cat_station_v2';
+      const BEIJING = { name: '北京', lat: 39.9042, lon: 116.4074 };
+      const nowInit = new Date();
+      const todayKey = `${nowInit.getFullYear()}-${String(nowInit.getMonth() + 1).padStart(2, '0')}-${String(nowInit.getDate()).padStart(2, '0')}`;
+      const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      document.getElementById('dateSub').textContent = `${nowInit.getMonth() + 1}月${nowInit.getDate()}日 ${weekdays[nowInit.getDay()]} · 北京实时联动`;
+
+      // 8 cute cat breeds inspired by Clack-Clack's multi-cat rotation
+      const CATS = [
+        { name: '橘白猫',   body: '#f3b673', patch: '#fffaf3', ear: '#f7c8c8', stripe: '#c97d3c', paw: '#fffaf3', hasStripe: true,  say: '喵～今天也在北京陪你慢悠悠干活！' },
+        { name: '小黑猫',   body: '#32363e', patch: '#434852', ear: '#6b5b66', stripe: '#22252b', paw: '#32363e', hasStripe: false, say: '黑猫上岗！敲键盘的手势很帅哦～' },
+        { name: '小白猫',   body: '#f9f8f5', patch: '#ffffff', ear: '#f7c6c8', stripe: '#ece8e0', paw: '#ffffff', hasStripe: false, say: '白猫值班中，记得多喝温水呀。' },
+        { name: '布偶猫',   body: '#f4efe8', patch: '#ffffff', ear: '#c5b19d', stripe: '#9e8875', paw: '#ffffff', hasStripe: true,  say: '布偶猫陪班，累了就摸鱼三分钟吧。' },
+        { name: '暹罗猫',   body: '#eadcc9', patch: '#6b5344', ear: '#594236', stripe: '#594236', paw: '#594236', hasStripe: false, say: '暹罗挖煤猫已就位，今天准点下班！' },
+        { name: '三花猫',   body: '#fffaf2', patch: '#e89b5a', ear: '#f4bdbd', stripe: '#413c3a', paw: '#ffffff', hasStripe: true,  say: '三花小福猫给你带来今天的好运气！' },
+        { name: '金渐层',   body: '#e6be7a', patch: '#fcf3df', ear: '#efc1b8', stripe: '#b98b44', paw: '#fcf3df', hasStripe: true,  say: '圆滚滚金渐层在线陪敲键盘～' },
+        { name: '蓝白猫',   body: '#8e9aa8', patch: '#f8fafc', ear: '#e5b8bf', stripe: '#6d7885', paw: '#f8fafc', hasStripe: false, say: '蓝白猫值班，情绪稳定最重要！' }
+      ];
+
+      const OFF_WORK_OPTIONS = [
+        { h: 17, m: 30, label: '17:30' },
+        { h: 18, m: 0,  label: '18:00' },
+        { h: 18, m: 30, label: '18:30' },
+        { h: 19, m: 0,  label: '19:00' },
+        { h: 20, m: 0,  label: '20:00' },
+        { h: 21, m: 0,  label: '21:00' }
+      ];
+
+      function dayHash(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return Math.abs(h);
+      }
+
+      let state = {
+        theme: 'light',
+        offWorkIdx: 0,
+        soundOn: true,
+        stretchDone: 0,
+        clackCount: 0,
+        catIdx: dayHash(todayKey + ':cat') % CATS.length,
+        date: todayKey,
+        seenIds: [],
+        favs: [], // array of { id, title, body, action, icon }
+        dailyOnlineCache: null // { date, trivia: [], quotes: [] }
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved) {
+          if (saved.theme === 'dark' || saved.theme === 'light') state.theme = saved.theme;
+          if (Number.isInteger(saved.offWorkIdx) && OFF_WORK_OPTIONS[saved.offWorkIdx]) state.offWorkIdx = saved.offWorkIdx;
+          if (typeof saved.soundOn === 'boolean') state.soundOn = saved.soundOn;
+          if (Array.isArray(saved.favs)) state.favs = saved.favs;
+          if (Array.isArray(saved.seenIds)) state.seenIds = saved.seenIds.slice(-180);
+          if (saved.dailyOnlineCache && saved.dailyOnlineCache.date === todayKey) {
+            state.dailyOnlineCache = saved.dailyOnlineCache;
+          }
+          if (saved.date === todayKey) {
+            state.stretchDone = Number(saved.stretchDone) || 0;
+            state.clackCount = Number(saved.clackCount) || 0;
+            if (Number.isInteger(saved.catIdx) && CATS[saved.catIdx]) state.catIdx = saved.catIdx;
+          }
+        }
+      } catch (_) {}
+
+      function saveState() {
+        state.date = todayKey;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      // Toast & Copy
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('✅ 已复制到剪贴板');
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (__) {}
+          ta.remove();
+          showToast('✅ 已复制到剪贴板');
+        }
+      }
+
+      // Theme
+      const themeBtn = document.getElementById('themeBtn');
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        themeBtn.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      }
+      themeBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+      applyTheme();
+
+      // ==================== Off-work Countdown ====================
+      const offWorkBtn = document.getElementById('offWorkBtn');
+      function updateOffWork() {
+        const now = new Date();
+        const opt = OFF_WORK_OPTIONS[state.offWorkIdx];
+        const target = new Date(now);
+        target.setHours(opt.h, opt.m, 0, 0);
+        const diff = target - now;
+        if (diff <= 0) {
+          offWorkBtn.textContent = `🎉 已过 ${opt.label}，下班啦`;
+          return;
+        }
+        const s = Math.floor(diff / 1000);
+        const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+        const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        offWorkBtn.textContent = `⏳ 距 ${opt.label} 下班 ${hh}:${mm}:${ss}`;
+      }
+      offWorkBtn.addEventListener('click', () => {
+        state.offWorkIdx = (state.offWorkIdx + 1) % OFF_WORK_OPTIONS.length;
+        saveState();
+        updateOffWork();
+      });
+
+      // ==================== Cat Companion (Clack-Clack inspired) ====================
+      const catSvgWrap = document.getElementById('catSvgWrap');
+      const catGroup = document.getElementById('catGroup');
+      const pawLeft = document.getElementById('pawLeft');
+      const pawRight = document.getElementById('pawRight');
+      const catEyes = document.getElementById('catEyes');
+      const catSpeech = document.getElementById('catSpeech');
+      const catNamePill = document.getElementById('catNamePill');
+      const catArena = document.getElementById('catArena');
+      const clackCountEl = document.getElementById('clackCount');
+
+      clackCountEl.textContent = state.clackCount;
+
+      function applyCatAppearance() {
+        const c = CATS[state.catIdx];
+        document.getElementById('catBody').setAttribute('fill', c.body);
+        document.getElementById('catEarL').setAttribute('fill', c.body);
+        document.getElementById('catEarR').setAttribute('fill', c.body);
+        document.getElementById('catEarInnerL').setAttribute('fill', c.ear);
+        document.getElementById('catEarInnerR').setAttribute('fill', c.ear);
+        document.getElementById('catPatch').setAttribute('fill', c.patch);
+        document.getElementById('pawLeftFill').setAttribute('fill', c.paw);
+        document.getElementById('pawRightFill').setAttribute('fill', c.paw);
+        const markings = document.getElementById('catMarkings');
+        markings.style.display = c.hasStripe ? '' : 'none';
+        markings.querySelectorAll('path').forEach(p => p.setAttribute('stroke', c.stripe));
+        catNamePill.textContent = `🐱 今日值班：${c.name}`;
+      }
+
+      let speechResetTimer = null;
+      function setCatSpeech(text, isAlert = false, durationMs = 3600) {
+        catSpeech.textContent = text;
+        catSpeech.classList.toggle('alert', isAlert);
+        clearTimeout(speechResetTimer);
+        if (!isAlert && durationMs > 0) {
+          speechResetTimer = setTimeout(() => {
+            if (!timerAlerting) {
+              catSpeech.textContent = CATS[state.catIdx].say;
+              catSpeech.classList.remove('alert');
+            }
+          }, durationMs);
+        }
+      }
+
+      function spawnFloatBubble(label) {
+        const el = document.createElement('span');
+        el.className = 'float-key';
+        el.textContent = label;
+        el.style.left = (36 + Math.random() * 28) + '%';
+        el.style.top = (42 + Math.random() * 18) + '%';
+        el.style.setProperty('--dx', ((Math.random() - 0.5) * 34).toFixed(0) + 'px');
+        catArena.appendChild(el);
+        setTimeout(() => el.remove(), 750);
+      }
+
+      let useLeftPaw = true;
+      function triggerCatClack(label) {
+        const paw = useLeftPaw ? pawLeft : pawRight;
+        useLeftPaw = !useLeftPaw;
+        paw.classList.add('tap');
+        catGroup.classList.add('cat-happy');
+        setTimeout(() => {
+          paw.classList.remove('tap');
+          catGroup.classList.remove('cat-happy');
+        }, 110);
+
+        state.clackCount += 1;
+        clackCountEl.textContent = state.clackCount;
+        if (state.clackCount % 5 === 0) saveState();
+        if (label) spawnFloatBubble(label);
+      }
+
+      // Keyboard sync (desktop Clack-Clack feel!)
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        const keyMap = { ' ': 'Space', Enter: 'Enter', Backspace: '⌫', Escape: 'Esc', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→' };
+        const label = keyMap[e.key] || (e.key.length === 1 ? e.key.toUpperCase() : e.key.slice(0, 4));
+        triggerCatClack(label);
+      });
+
+      // Mouse follow (desktop eyes & mouse paw follow!)
+      document.getElementById('catScene').addEventListener('mousemove', (e) => {
+        const rect = catArena.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+        const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+        catEyes.setAttribute('transform', `translate(${(nx * 2.4).toFixed(1)}, ${(ny * 1.6).toFixed(1)})`);
+        document.getElementById('miniMouse').setAttribute('transform', `translate(${(172 + nx * 5).toFixed(1)}, ${(102 + ny * 2).toFixed(1)})`);
+      });
+
+      // Tap / Click cat on mobile or desktop
+      const petLines = ['咕噜咕噜～摸鱼时间到', '喵！手速很快嘛', '贴贴！记得喝口温水', '工作做不完，先吸口猫', '已为你续费 5% 快乐电量'];
+      document.getElementById('catScene').addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const icons = ['🐾', '🐟', '✨', '💛', '喵'];
+        triggerCatClack(icons[Math.floor(Math.random() * icons.length)]);
+        setCatSpeech(petLines[Math.floor(Math.random() * petLines.length)], false, 2600);
+      });
+
+      // Switch Cat Shift Animation (Clack-Clack inspired shift change!)
+      document.getElementById('switchCatBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const prevCat = CATS[state.catIdx];
+        catSvgWrap.classList.add('shift-out');
+        setCatSpeech(`⚡ ${prevCat.name} 下班中，新猫猫来接班啦！`, false, 1800);
+        setTimeout(() => {
+          state.catIdx = (state.catIdx + 1) % CATS.length;
+          saveState();
+          applyCatAppearance();
+          catSvgWrap.classList.remove('shift-out');
+          catSvgWrap.classList.add('shift-in');
+          setCatSpeech(`🐱 ${CATS[state.catIdx].name} 上岗：${CATS[state.catIdx].say}`, false, 3500);
+          setTimeout(() => catSvgWrap.classList.remove('shift-in'), 480);
+        }, 240);
+      });
+
+      applyCatAppearance();
+      setCatSpeech(CATS[state.catIdx].say, false, 0);
+
+      // ==================== Live Beijing Weather Linkage ====================
+      let currentWeatherKey = 'sunny';
+      let weatherIdeaIdx = 0;
+
+      function mapWmoToWeather(code, temp, windSpeed) {
+        if ([71, 73, 75, 77, 85, 86].includes(code)) return { key: 'snowy', desc: '下雪', icon: '❄️' };
+        if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99].includes(code)) {
+          return { key: 'rainy', desc: code >= 95 ? '雷雨' : '有雨', icon: '🌧️' };
+        }
+        if (windSpeed >= 26) return { key: 'windy', desc: '大风', icon: '🌬️' };
+        if (temp <= 5) return { key: 'cold', desc: code <= 1 ? '晴冷' : '偏冷', icon: code <= 1 ? '🌤️' : '🧤' };
+        if (temp >= 29) return { key: 'hot', desc: code <= 1 ? '晴热' : '闷热', icon: '☀️' };
+        if (code === 0 || code === 1) return { key: 'sunny', desc: '晴朗', icon: '☀️' };
+        if (code === 2) return { key: 'cloudy', desc: '少云', icon: '⛅' };
+        if (code === 45 || code === 48) return { key: 'cloudy', desc: '有雾', icon: '🌫️' };
+        return { key: 'cloudy', desc: '多云', icon: '☁️' };
+      }
+
+      function renderWeatherFx(wKey) {
+        const fx = document.getElementById('weatherFx');
+        fx.innerHTML = '';
+        if (wKey === 'rainy') {
+          for (let i = 0; i < 18; i++) {
+            const d = document.createElement('span');
+            d.className = 'fx-drop';
+            d.style.left = (Math.random() * 105) + '%';
+            d.style.animationDelay = (Math.random() * 1.1).toFixed(2) + 's';
+            fx.appendChild(d);
+          }
+        } else if (wKey === 'snowy') {
+          for (let i = 0; i < 14; i++) {
+            const s = document.createElement('span');
+            s.className = 'fx-snow';
+            s.textContent = '❄';
+            s.style.left = (Math.random() * 100) + '%';
+            s.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+            fx.appendChild(s);
+          }
+        }
+      }
+
+      function renderWeatherTip(rotate = false) {
+        const list = DATA.ideas.filter(i => i.cat === 'weather' && i.weather === currentWeatherKey);
+        if (!list.length) return;
+        weatherIdeaIdx = rotate
+          ? (weatherIdeaIdx + 1) % list.length
+          : dayHash(`${todayKey}:bj:${currentWeatherKey}`) % list.length;
+        const item = list[weatherIdeaIdx];
+        document.getElementById('weatherTipText').textContent = `${item.mascot} 北京天气联动：${item.text}`;
+      }
+
+      const IS_HTTP = false;
+
+      async function fetchBeijingWeather() {
+        const subEl = document.getElementById('weatherSub');
+        subEl.textContent = '正在刷新北京实时天气…';
+        try {
+          const url = IS_HTTP
+            ? '/api/weather'
+            : `https://api.open-meteo.com/v1/forecast?latitude=${BEIJING.lat}&longitude=${BEIJING.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=Asia%2FShanghai`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          const cur = json.current;
+          const temp = Math.round(cur.temperature_2m);
+          const feels = Math.round(cur.apparent_temperature);
+          const hum = Math.round(cur.relative_humidity_2m);
+          const wind = Math.round(cur.wind_speed_10m);
+          const mapped = mapWmoToWeather(cur.weather_code, temp, wind);
+
+          currentWeatherKey = mapped.key;
+          document.getElementById('weatherIcon').textContent = mapped.icon;
+          document.getElementById('weatherTemp').textContent = `${temp}°C`;
+          document.getElementById('weatherDesc').textContent = mapped.desc;
+          subEl.textContent = `体感 ${feels}°C · 湿度 ${hum}% · 风速 ${wind}km/h`;
+          renderWeatherFx(currentWeatherKey);
+          renderWeatherTip(false);
+        } catch (_) {
+          document.getElementById('weatherDesc').textContent = '离线';
+          subEl.textContent = '联网后自动同步北京实时天气';
+          renderWeatherTip(false);
+        }
+      }
+
+      document.getElementById('refreshWeatherBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        fetchBeijingWeather();
+        showToast('正在刷新北京天气…');
+      });
+      document.getElementById('nextWeatherTipBtn').addEventListener('click', () => {
+        renderWeatherTip(true);
+        triggerCatClack('🌦️');
+      });
+
+      // ==================== Live Daily Online Library Updater ====================
+      // Fetches fresh daily content every calendar day:
+      // 1) Chinese Wikipedia "On This Day" (历史上的今天)
+      // 2) Chinese Wikipedia Random Summary (每日全网冷知识)
+      // 3) Hitokoto daily sentence (每日松弛短句)
+      let liveOnlineItems = {
+        trivia: (state.dailyOnlineCache && state.dailyOnlineCache.trivia) || [],
+        ideas: (state.dailyOnlineCache && state.dailyOnlineCache.ideas) || []
+      };
+
+      const liveFeedStatusEl = document.getElementById('liveFeedStatus');
+
+      function updateLiveStatusText() {
+        const total = liveOnlineItems.trivia.length + liveOnlineItems.ideas.length;
+        if (total > 0) {
+          liveFeedStatusEl.textContent = `🟢 今日已联网更新 ${total} 条全网新鲜内容（${todayKey} 自动刷新）`;
+        } else {
+          liveFeedStatusEl.textContent = `📦 当前使用本地精选库（${DATA.ideas.length + DATA.trivia.length + DATA.psychology.length} 条），联网后自动拉取今日新鲜内容`;
+        }
+      }
+
+      async function fetchOneWikiRandomTrivia() {
+        const res = await fetch('https://zh.wikipedia.org/api/rest_v1/page/random/summary');
+        if (!res.ok) throw new Error('wiki random failed');
+        const j = await res.json();
+        if (!j.title || !j.extract || j.type === 'disambiguation') return null;
+        const cleanBody = j.extract.length > 140 ? j.extract.slice(0, 140) + '…' : j.extract;
+        return {
+          id: 'online_wiki_' + todayKey + '_' + dayHash(j.title),
+          tag: '🌐 今日维基冷知识',
+          icon: '🌐',
+          title: j.title,
+          body: cleanBody,
+          isOnline: true
+        };
+      }
+
+      async function fetchWikiOnThisDay() {
+        const mm = String(nowInit.getMonth() + 1).padStart(2, '0');
+        const dd = String(nowInit.getDate()).padStart(2, '0');
+        const res = await fetch(`https://zh.wikipedia.org/api/rest_v1/feed/onthisday/selected/${mm}/${dd}`);
+        if (!res.ok) throw new Error('wiki otd failed');
+        const j = await res.json();
+        if (!Array.isArray(j.selected) || !j.selected.length) return [];
+        return j.selected.slice(0, 5).map((ev, idx) => ({
+          id: `online_otd_${todayKey}_${idx}`,
+          tag: '📅 历史上的今天',
+          icon: '📜',
+          title: `${ev.year}年的今天发生了什么？`,
+          body: ev.text,
+          isOnline: true
+        }));
+      }
+
+      async function fetchDailyHitokoto() {
+        const res = await fetch('https://v1.hitokoto.cn/?c=d&c=i&c=k&encode=json');
+        if (!res.ok) throw new Error('hitokoto failed');
+        const j = await res.json();
+        if (!j.hitokoto) return null;
+        return {
+          id: 'online_quote_' + todayKey + '_' + (j.id || Date.now()),
+          cat: 'daydream',
+          mascot: '🌐',
+          dur: '1 分钟',
+          text: `读一句今天刚刷到的句子，发呆 30 秒：“${j.hitokoto}”`,
+          tip: j.from ? `出自《${j.from}》· 今日联网拉取` : '今日联网随机拉取',
+          isOnline: true
+        };
+      }
+
+      async function syncDailyOnlineFeed(forceOneMore = false) {
+        if (!forceOneMore && state.dailyOnlineCache && state.dailyOnlineCache.date === todayKey && liveOnlineItems.trivia.length >= 3) {
+          updateLiveStatusText();
+          return;
+        }
+        liveFeedStatusEl.textContent = '🌐 正在联网拉取今日新鲜冷知识与句子…';
+        const addedTrivia = [...liveOnlineItems.trivia];
+        const addedIdeas = [...liveOnlineItems.ideas];
+
+        try {
+          if (IS_HTTP) {
+            const res = await fetch(`/api/daily?date=${encodeURIComponent(todayKey)}${forceOneMore ? '&fresh=' + Date.now() : ''}`);
+            if (res.ok) {
+              const pack = await res.json();
+              (pack.trivia || []).forEach(item => {
+                if (!addedTrivia.some(x => x.id === item.id)) addedTrivia.push(item);
+              });
+              (pack.ideas || []).forEach(item => {
+                if (!addedIdeas.some(x => x.id === item.id)) addedIdeas.push(item);
+              });
+            }
+          } else {
+            const tasks = [
+              fetchOneWikiRandomTrivia().catch(() => null),
+              fetchDailyHitokoto().catch(() => null)
+            ];
+            if (!forceOneMore) {
+              tasks.push(fetchWikiOnThisDay().catch(() => []));
+              tasks.push(fetchOneWikiRandomTrivia().catch(() => null));
+            }
+            const results = await Promise.all(tasks);
+            results.forEach(r => {
+              if (!r) return;
+              if (Array.isArray(r)) {
+                r.forEach(item => {
+                  if (!addedTrivia.some(x => x.id === item.id)) addedTrivia.push(item);
+                });
+              } else if (r.cat) {
+                if (!addedIdeas.some(x => x.id === r.id)) addedIdeas.push(r);
+              } else if (r.title) {
+                if (!addedTrivia.some(x => x.id === r.id)) addedTrivia.push(r);
+              }
+            });
+          }
+
+          liveOnlineItems = { trivia: addedTrivia.slice(-24), ideas: addedIdeas.slice(-12) };
+          state.dailyOnlineCache = { date: todayKey, ...liveOnlineItems };
+          saveState();
+          updateLiveStatusText();
+
+          if (forceOneMore) {
+            if (currentMode === 'trivia' && liveOnlineItems.trivia.length) {
+              currentCard = liveOnlineItems.trivia[liveOnlineItems.trivia.length - 1];
+              currentCardIsDaily = false;
+              renderMysteryCard();
+              showToast('🌐 已联网拉取一条全新冷知识！');
+            } else if (liveOnlineItems.ideas.length) {
+              currentMode = 'ideas';
+              syncModeTabUI();
+              currentCard = liveOnlineItems.ideas[liveOnlineItems.ideas.length - 1];
+              currentCardIsDaily = false;
+              renderMysteryCard();
+              showToast('🌐 已联网拉取一条今日新鲜内容！');
+            } else if (liveOnlineItems.trivia.length) {
+              currentMode = 'trivia';
+              syncModeTabUI();
+              currentCard = liveOnlineItems.trivia[liveOnlineItems.trivia.length - 1];
+              currentCardIsDaily = false;
+              renderMysteryCard();
+              showToast('🌐 已联网拉取一条今日新鲜冷知识！');
+            }
+          }
+        } catch (_) {
+          updateLiveStatusText();
+        }
+      }
+
+      document.getElementById('refreshFeedBtn').addEventListener('click', () => {
+        triggerCatClack('🌐');
+        syncDailyOnlineFeed(true);
+      });
+
+      // ==================== 45-Minute Stretch Timer ====================
+      const STRETCH_TOTAL_SEC = 45 * 60;
+      let stretchRemSec = STRETCH_TOTAL_SEC;
+      let timerRunning = true;
+      let timerAlerting = false;
+
+      const stretchClockEl = document.getElementById('stretchClock');
+      const stretchProgressEl = document.getElementById('stretchProgress');
+      const toggleTimerBtn = document.getElementById('toggleTimerBtn');
+      const soundBtn = document.getElementById('soundBtn');
+      const notifyBtn = document.getElementById('notifyBtn');
+      const stretchAlertBox = document.getElementById('stretchAlertBox');
+      const stretchAlertText = document.getElementById('stretchAlertText');
+      const stretchDoneCountEl = document.getElementById('stretchDoneCount');
+
+      function playGentleChime() {
+        if (!state.soundOn) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const start = ctx.currentTime + i * 0.2;
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.11, start + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.65);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.7);
+          });
+        } catch (_) {}
+      }
+
+      function updateStretchUI() {
+        const m = String(Math.floor(stretchRemSec / 60)).padStart(2, '0');
+        const s = String(stretchRemSec % 60).padStart(2, '0');
+        stretchClockEl.textContent = `${m}:${s}`;
+        const pct = Math.min(100, ((STRETCH_TOTAL_SEC - stretchRemSec) / STRETCH_TOTAL_SEC) * 100);
+        stretchProgressEl.style.width = `${pct.toFixed(1)}%`;
+        toggleTimerBtn.textContent = timerRunning ? '⏸ 暂停' : '▶ 继续';
+        soundBtn.textContent = state.soundOn ? '🔔' : '🔕';
+        stretchDoneCountEl.textContent = state.stretchDone;
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          notifyBtn.textContent = '🖥️ 已开';
+        }
+      }
+
+      function resetStretch(autoStart = true) {
+        stretchRemSec = STRETCH_TOTAL_SEC;
+        timerAlerting = false;
+        timerRunning = autoStart;
+        stretchAlertBox.classList.remove('show');
+        pawLeft.classList.remove('raise');
+        pawRight.classList.remove('raise');
+        setCatSpeech(CATS[state.catIdx].say, false, 0);
+        updateStretchUI();
+      }
+
+      function triggerStretchAlert() {
+        timerAlerting = true;
+        timerRunning = false;
+        const msg = DATA.stretchActions[Math.floor(Math.random() * DATA.stretchActions.length)];
+        stretchAlertText.textContent = '💡 ' + msg;
+        stretchAlertBox.classList.add('show');
+        pawLeft.classList.add('raise');
+        pawRight.classList.add('raise');
+        setCatSpeech('⏰ 45 分钟到啦！快起来伸个懒腰走两步～', true, 0);
+        playGentleChime();
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          try { new Notification('🧘 45 分钟到啦，起来伸个懒腰！', { body: msg }); } catch (_) {}
+        }
+        updateStretchUI();
+      }
+
+      toggleTimerBtn.addEventListener('click', () => {
+        if (timerAlerting) { resetStretch(true); return; }
+        timerRunning = !timerRunning;
+        updateStretchUI();
+      });
+      document.getElementById('resetTimerBtn').addEventListener('click', () => {
+        resetStretch(true);
+        showToast('已重置 45 分钟计时');
+      });
+      document.getElementById('ackStretchBtn').addEventListener('click', () => {
+        state.stretchDone += 1;
+        saveState();
+        resetStretch(true);
+        triggerCatClack('🧘');
+        showToast('太棒了！下一轮 45 分钟已开启');
+      });
+      soundBtn.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        updateStretchUI();
+        if (state.soundOn) playGentleChime();
+      });
+      notifyBtn.addEventListener('click', async () => {
+        if (typeof Notification === 'undefined') { showToast('当前浏览器不支持桌面通知'); return; }
+        if (Notification.permission === 'granted') { showToast('桌面通知已经开启啦'); return; }
+        try {
+          const p = await Notification.requestPermission();
+          if (p === 'granted') { showToast('✅ 通知已开启'); updateStretchUI(); }
+          else showToast('未授权通知，页内和提示音仍会提醒你');
+        } catch (_) { showToast('当前环境不支持弹窗通知'); }
+      });
+
+      // ==================== Random Blind-Box Engine (No Library Display!) ====================
+      let currentMode = 'ideas'; // 'ideas' | 'trivia' | 'psychology'
+      let selectedIdeaCat = 'all';
+      let currentCard = null;
+      let currentCardIsDaily = true;
+
+      const catLabelMap = Object.fromEntries(DATA.ideaCategories.map(c => [c.id, `${c.icon} ${c.label}`]));
+
+      function getPool(mode) {
+        if (mode === 'ideas') {
+          const allIdeas = [...DATA.ideas, ...liveOnlineItems.ideas];
+          if (selectedIdeaCat === 'all') return allIdeas;
+          if (selectedIdeaCat === 'weather') {
+            // Prioritize current Beijing weather first
+            const matched = allIdeas.filter(i => i.cat === 'weather' && i.weather === currentWeatherKey);
+            return matched.length ? matched : allIdeas.filter(i => i.cat === 'weather');
+          }
+          return allIdeas.filter(i => i.cat === selectedIdeaCat);
+        }
+        if (mode === 'trivia') return [...DATA.trivia, ...liveOnlineItems.trivia];
+        return DATA.psychology;
+      }
+
+      function pickDailyCard(mode) {
+        const pool = getPool(mode);
+        const idx = dayHash(`${todayKey}:${mode}:${selectedIdeaCat}`) % pool.length;
+        return pool[idx];
+      }
+
+      function pickRandomCard(mode) {
+        const pool = getPool(mode);
+        // Prefer unseen items so it never feels repetitive!
+        let unseen = pool.filter(item => !state.seenIds.includes(item.id) && (!currentCard || item.id !== currentCard.id));
+        if (!unseen.length) {
+          // Reset seen tracking for this pool smoothly
+          const poolIds = new Set(pool.map(x => x.id));
+          state.seenIds = state.seenIds.filter(id => !poolIds.has(id));
+          unseen = pool.filter(item => !currentCard || item.id !== currentCard.id);
+        }
+        const chosen = unseen[Math.floor(Math.random() * unseen.length)] || pool[0];
+        if (chosen && !state.seenIds.includes(chosen.id)) {
+          state.seenIds.push(chosen.id);
+          if (state.seenIds.length > 260) state.seenIds.shift();
+          saveState();
+        }
+        return chosen;
+      }
+
+      function renderIdeaCatPills() {
+        const bar = document.getElementById('ideaCategoryBar');
+        bar.classList.toggle('hidden', currentMode !== 'ideas');
+        if (currentMode !== 'ideas') return;
+        bar.innerHTML = '';
+        DATA.ideaCategories.forEach(c => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill' + (selectedIdeaCat === c.id ? ' active' : '');
+          btn.textContent = `${c.icon} ${c.label}`;
+          btn.addEventListener('click', () => {
+            selectedIdeaCat = c.id;
+            renderIdeaCatPills();
+            currentCard = pickRandomCard('ideas');
+            currentCardIsDaily = false;
+            renderMysteryCard();
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function syncModeTabUI() {
+        document.querySelectorAll('.mode-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === currentMode);
+        });
+        renderIdeaCatPills();
+      }
+
+      function isFav(id) { return state.favs.some(f => f.id === id); }
+
+      function renderMysteryCard() {
+        const c = currentCard;
+        if (!c) return;
+
+        const sourceBadge = document.getElementById('cardSourceBadge');
+        const catBadge = document.getElementById('cardCategoryBadge');
+        const extraBadge = document.getElementById('cardExtraBadge');
+        const iconEl = document.getElementById('cardIcon');
+        const titleEl = document.getElementById('cardTitle');
+        const bodyEl = document.getElementById('cardBody');
+        const actionBox = document.getElementById('cardActionBox');
+        const favBtn = document.getElementById('cardFavBtn');
+
+        if (c.isOnline) {
+          sourceBadge.textContent = '🌐 今日联网新鲜签';
+        } else {
+          sourceBadge.textContent = currentCardIsDaily ? '📅 今日限定签' : '🎲 随机盲盒';
+        }
+
+        if (currentMode === 'ideas') {
+          catBadge.textContent = catLabelMap[c.cat] || '🐟 摸鱼点子';
+          extraBadge.textContent = `⏱ ${c.dur || '3 分钟'}`;
+          extraBadge.classList.remove('hidden');
+          iconEl.textContent = c.mascot || '🐟';
+          titleEl.textContent = c.text;
+          bodyEl.textContent = `🫧 ${c.tip}`;
+          actionBox.classList.add('hidden');
+        } else if (currentMode === 'trivia') {
+          catBadge.textContent = c.tag || '冷知识';
+          extraBadge.classList.add('hidden');
+          iconEl.textContent = c.icon || '🤯';
+          titleEl.textContent = c.title;
+          bodyEl.textContent = c.body;
+          actionBox.classList.add('hidden');
+        } else {
+          catBadge.textContent = `心理学 · ${c.tag}`;
+          extraBadge.classList.add('hidden');
+          iconEl.textContent = c.icon || '🧠';
+          titleEl.textContent = c.title;
+          bodyEl.textContent = c.body;
+          actionBox.textContent = `💡 工位轻实操：${c.action}`;
+          actionBox.classList.remove('hidden');
+        }
+
+        favBtn.textContent = isFav(c.id) ? '★ 已收藏' : '☆ 收藏';
+        document.getElementById('favBadge').textContent = state.favs.length;
+
+        const dailyBtnEl = document.getElementById('dailySignBtn');
+        if (dailyBtnEl) {
+          dailyBtnEl.textContent = currentCardIsDaily ? '📅 已是今日签' : '📅 回到今日签';
+        }
+
+        const content = document.getElementById('mysteryContent');
+        content.classList.remove('pop');
+        void content.offsetWidth;
+        content.classList.add('pop');
+      }
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMode = btn.dataset.mode;
+          syncModeTabUI();
+          currentCard = pickDailyCard(currentMode);
+          currentCardIsDaily = true;
+          renderMysteryCard();
+          triggerCatClack(currentMode === 'ideas' ? '🐟' : currentMode === 'trivia' ? '🤯' : '🧠');
+        });
+      });
+
+      document.getElementById('drawBtn').addEventListener('click', () => {
+        currentCard = pickRandomCard(currentMode);
+        currentCardIsDaily = false;
+        renderMysteryCard();
+        triggerCatClack('🎲');
+      });
+
+      document.getElementById('dailySignBtn').addEventListener('click', () => {
+        const dailyItem = pickDailyCard(currentMode);
+        const alreadyOnDaily = currentCardIsDaily && currentCard && dailyItem && currentCard.id === dailyItem.id;
+        currentCard = dailyItem;
+        currentCardIsDaily = true;
+        renderMysteryCard();
+        triggerCatClack('📅');
+        if (alreadyOnDaily) {
+          showToast('📅 当前展示的就是今日限定签啦！点「再抽一张」换新盲盒');
+          setCatSpeech('喵～这张就是今天专属的今日签，点「再抽一张」试试手气！', false, 3200);
+        } else {
+          showToast('📅 已切回今日限定签');
+          setCatSpeech('已帮你翻回今天专属的今日限定签啦～', false, 2600);
+        }
+      });
+
+      document.getElementById('copyCardBtn').addEventListener('click', () => {
+        const c = currentCard;
+        if (!c) return;
+        let text = '';
+        if (currentMode === 'ideas') text = `${c.text}（${c.tip}）`;
+        else if (currentMode === 'trivia') text = `【冷知识】${c.title}：${c.body}`;
+        else text = `【${c.title}】${c.body} 实操：${c.action}`;
+        copyText(text);
+      });
+
+      document.getElementById('cardFavBtn').addEventListener('click', () => {
+        const c = currentCard;
+        if (!c) return;
+        if (isFav(c.id)) {
+          state.favs = state.favs.filter(f => f.id !== c.id);
+          showToast('已取消收藏');
+        } else {
+          state.favs.unshift({
+            id: c.id,
+            icon: c.mascot || c.icon || '✨',
+            title: c.text || c.title,
+            body: c.tip || c.body,
+            action: c.action || ''
+          });
+          showToast('⭐ 已收藏');
+        }
+        saveState();
+        renderMysteryCard();
+      });
+
+      // Favorites Modal
+      const favModal = document.getElementById('favModal');
+      function renderFavModal() {
+        const list = document.getElementById('favList');
+        if (!state.favs.length) {
+          list.innerHTML = '<div style="text-align:center; padding: 24px; color: var(--muted);">还没有收藏任何卡片，抽到喜欢的点右上角 ☆ 收藏吧～</div>';
+          return;
+        }
+        list.innerHTML = '';
+        state.favs.forEach(f => {
+          const row = document.createElement('div');
+          row.className = 'fav-item';
+          row.innerHTML = `
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-weight: 600; margin-bottom: 3px;">${f.icon} ${f.title}</div>
+              <div style="font-size: 12px; color: var(--muted);">${f.body}${f.action ? ' · 💡 ' + f.action : ''}</div>
+            </div>
+            <button class="btn btn-sm" type="button">删除</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            state.favs = state.favs.filter(x => x.id !== f.id);
+            saveState();
+            renderFavModal();
+            renderMysteryCard();
+          });
+          list.appendChild(row);
+        });
+      }
+      document.getElementById('openFavBtn').addEventListener('click', () => {
+        renderFavModal();
+        favModal.classList.remove('hidden');
+      });
+      document.getElementById('closeFavBtn').addEventListener('click', () => favModal.classList.add('hidden'));
+      favModal.addEventListener('click', (e) => { if (e.target === favModal) favModal.classList.add('hidden'); });
+
+      // ==================== Init ====================
+      updateOffWork();
+      updateStretchUI();
+      syncModeTabUI();
+      currentCard = pickDailyCard('ideas');
+      currentCardIsDaily = true;
+      renderMysteryCard();
+      fetchBeijingWeather();
+      syncDailyOnlineFeed(false);
+
+      setInterval(() => {
+        updateOffWork();
+        if (timerRunning && !timerAlerting) {
+          stretchRemSec -= 1;
+          if (stretchRemSec <= 0) {
+            stretchRemSec = 0;
+            triggerStretchAlert();
+          } else {
+            updateStretchUI();
+          }
+        }
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
