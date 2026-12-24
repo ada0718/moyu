@@ -1,0 +1,31 @@
+name: Daily AI Blind-Box Refresh
+
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-daily-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch today's AI daily pack from Cloudflare Workers AI
+        run: |
+          curl -fsSL "https://moyu.bj-moyu-station.workers.dev/api/daily-pack?fresh=$(date +%s)" -o daily-online.json
+          node -e "const d = JSON.parse(require('fs').readFileSync('daily-online.json','utf8')); if(!d.ideas || !d.ideas.length) throw new Error('empty pack');"
+
+      - name: Commit updated daily-online.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add daily-online.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh daily AI blind-box pack"
+            git push
+          fi
