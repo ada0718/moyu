@@ -779,7 +779,8 @@
       <div class="mystery-actions">
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           <button id="drawBtn" class="btn btn-primary" type="button">🎲 再抽一张</button>
-          <button id="dailySignBtn" class="btn" type="button">📅 今日签</button>
+          <button id="aiGenBtn" class="btn" type="button" title="联网用 AI 实时现造一条全新的盲盒卡片">✨ 联网现造一条</button>
+          <button id="dailySignBtn" class="btn" type="button">📅 已是今日签</button>
         </div>
         <button id="copyCardBtn" class="btn btn-sm" type="button">📋 复制分享</button>
       </div>
@@ -787,8 +788,8 @@
 
     <!-- Live Daily Online Sync Status -->
     <footer class="daily-feed-strip">
-      <span id="liveFeedStatus">🌐 正在同步今日联网新鲜内容（历史上的今天 / 维基随机冷知识 / 每日一句）…</span>
-      <button id="refreshFeedBtn" class="btn btn-sm" type="button">🔄 联网拉一条新鲜的</button>
+      <span id="liveFeedStatus">🌐 正在同步今日联网 AI 每日题包…</span>
+      <button id="refreshFeedBtn" class="btn btn-sm" type="button">🔄 同步今日联网新包</button>
     </footer>
   </div>
 
@@ -1521,63 +1522,59 @@ window.WORK_APP_DATA = {
         triggerCatClack('🌦️');
       });
 
-      // ==================== Live Daily Online Library Updater ====================
-      // Fetches fresh daily content every calendar day:
-      // 1) Chinese Wikipedia "On This Day" (历史上的今天)
-      // 2) Chinese Wikipedia Random Summary (每日全网冷知识)
-      // 3) Hitokoto daily sentence (每日松弛短句)
+      // ==================== Live Daily Online & AI Generation Engine ====================
+      const AI_API_BASE = 'https://moyu.bj-moyu-station.workers.dev';
       let liveOnlineItems = {
+        ideas: (state.dailyOnlineCache && state.dailyOnlineCache.ideas) || [],
         trivia: (state.dailyOnlineCache && state.dailyOnlineCache.trivia) || [],
-        ideas: (state.dailyOnlineCache && state.dailyOnlineCache.ideas) || []
+        psychology: (state.dailyOnlineCache && state.dailyOnlineCache.psychology) || []
       };
 
       const liveFeedStatusEl = document.getElementById('liveFeedStatus');
 
       function updateLiveStatusText() {
-        const total = liveOnlineItems.trivia.length + liveOnlineItems.ideas.length;
+        const iLen = liveOnlineItems.ideas.length;
+        const tLen = liveOnlineItems.trivia.length;
+        const pLen = liveOnlineItems.psychology.length;
+        const total = iLen + tLen + pLen;
         if (total > 0) {
-          liveFeedStatusEl.textContent = `🟢 今日已联网更新 ${total} 条全网新鲜内容（${todayKey} 自动刷新）`;
+          liveFeedStatusEl.textContent = `🟢 今日已联网更新 ${total} 条 AI 新卡片（点子 ${iLen} / 冷知识 ${tLen} / 心理学 ${pLen}）`;
         } else {
-          liveFeedStatusEl.textContent = `📦 当前使用本地精选库（${DATA.ideas.length + DATA.trivia.length + DATA.psychology.length} 条），联网后自动拉取今日新鲜内容`;
+          liveFeedStatusEl.textContent = `📦 内置 290 条精选盲盒已就绪，点击「✨ 联网现造一条」可实时生成新卡`;
         }
       }
 
-      async function fetchOneWikiRandomTrivia() {
-        const res = await fetch('https://zh.wikipedia.org/api/rest_v1/page/random/summary');
-        if (!res.ok) throw new Error('wiki random failed');
-        const j = await res.json();
-        if (!j.title || !j.extract || j.type === 'disambiguation') return null;
-        const cleanBody = j.extract.length > 140 ? j.extract.slice(0, 140) + '…' : j.extract;
-        return {
-          id: 'online_wiki_' + todayKey + '_' + dayHash(j.title),
-          tag: '🌐 今日维基冷知识',
-          icon: '🌐',
-          title: j.title,
-          body: cleanBody,
-          isOnline: true
-        };
+      async function fetchWithTimeout(url, ms = 5500) {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), ms);
+        try {
+          return await fetch(url, { signal: ctrl.signal });
+        } finally {
+          clearTimeout(tid);
+        }
       }
 
-      async function fetchWikiOnThisDay() {
-        const mm = String(nowInit.getMonth() + 1).padStart(2, '0');
-        const dd = String(nowInit.getDate()).padStart(2, '0');
-        const res = await fetch(`https://zh.wikipedia.org/api/rest_v1/feed/onthisday/selected/${mm}/${dd}`);
-        if (!res.ok) throw new Error('wiki otd failed');
-        const j = await res.json();
-        if (!Array.isArray(j.selected) || !j.selected.length) return [];
-        return j.selected.slice(0, 5).map((ev, idx) => ({
-          id: `online_otd_${todayKey}_${idx}`,
-          tag: '📅 历史上的今天',
-          icon: '📜',
-          title: `${ev.year}年的今天发生了什么？`,
-          body: ev.text,
-          isOnline: true
-        }));
+      function mergePack(pack) {
+        if (!pack) return 0;
+        let added = 0;
+        ['ideas', 'trivia', 'psychology'].forEach(k => {
+          (pack[k] || []).forEach(item => {
+            if (item && item.id && !liveOnlineItems[k].some(x => x.id === item.id)) {
+              liveOnlineItems[k].unshift(item);
+              added += 1;
+            }
+          });
+          liveOnlineItems[k] = liveOnlineItems[k].slice(0, 30);
+        });
+        state.dailyOnlineCache = { date: todayKey, ...liveOnlineItems };
+        saveState();
+        updateLiveStatusText();
+        return added;
       }
 
-      async function fetchDailyHitokoto() {
-        const res = await fetch('https://v1.hitokoto.cn/?c=d&c=i&c=k&encode=json');
-        if (!res.ok) throw new Error('hitokoto failed');
+      async function fetchDailyHitokotoCard() {
+        const res = await fetchWithTimeout('https://v1.hitokoto.cn/?c=d&c=i&c=k&encode=json', 3500);
+        if (!res.ok) return null;
         const j = await res.json();
         if (!j.hitokoto) return null;
         return {
@@ -1585,89 +1582,104 @@ window.WORK_APP_DATA = {
           cat: 'daydream',
           mascot: '🌐',
           dur: '1 分钟',
-          text: `读一句今天刚刷到的句子，发呆 30 秒：“${j.hitokoto}”`,
-          tip: j.from ? `出自《${j.from}》· 今日联网拉取` : '今日联网随机拉取',
+          text: `读一句刚刚联网刷到的句子，发呆 30 秒：“${j.hitokoto}”`,
+          tip: j.from ? `出自《${j.from}》· 实时联网拉取` : '实时联网随机拉取',
           isOnline: true
         };
       }
 
-      async function syncDailyOnlineFeed(forceOneMore = false) {
-        if (!forceOneMore && state.dailyOnlineCache && state.dailyOnlineCache.date === todayKey && liveOnlineItems.trivia.length >= 3) {
+      async function syncDailyOnlineFeed(forceRefresh = false) {
+        if (!forceRefresh && state.dailyOnlineCache && state.dailyOnlineCache.date === todayKey && (liveOnlineItems.ideas.length + liveOnlineItems.trivia.length) >= 5) {
           updateLiveStatusText();
           return;
         }
-        liveFeedStatusEl.textContent = '🌐 正在联网拉取今日新鲜冷知识与句子…';
-        const addedTrivia = [...liveOnlineItems.trivia];
-        const addedIdeas = [...liveOnlineItems.ideas];
-
+        liveFeedStatusEl.textContent = '🌐 正在同步今日联网 AI 每日题包…';
         try {
-          if (IS_HTTP) {
-            const res = await fetch(`/api/daily?date=${encodeURIComponent(todayKey)}${forceOneMore ? '&fresh=' + Date.now() : ''}`);
-            if (res.ok) {
-              const pack = await res.json();
-              (pack.trivia || []).forEach(item => {
-                if (!addedTrivia.some(x => x.id === item.id)) addedTrivia.push(item);
-              });
-              (pack.ideas || []).forEach(item => {
-                if (!addedIdeas.some(x => x.id === item.id)) addedIdeas.push(item);
-              });
-            }
-          } else {
-            const tasks = [
-              fetchOneWikiRandomTrivia().catch(() => null),
-              fetchDailyHitokoto().catch(() => null)
-            ];
-            if (!forceOneMore) {
-              tasks.push(fetchWikiOnThisDay().catch(() => []));
-              tasks.push(fetchOneWikiRandomTrivia().catch(() => null));
-            }
-            const results = await Promise.all(tasks);
-            results.forEach(r => {
-              if (!r) return;
-              if (Array.isArray(r)) {
-                r.forEach(item => {
-                  if (!addedTrivia.some(x => x.id === item.id)) addedTrivia.push(item);
-                });
-              } else if (r.cat) {
-                if (!addedIdeas.some(x => x.id === r.id)) addedIdeas.push(r);
-              } else if (r.title) {
-                if (!addedTrivia.some(x => x.id === r.id)) addedTrivia.push(r);
-              }
-            });
+          // 1) Same-origin daily-online.json (works natively in Beijing WeChat & iPhone on GitHub Pages!)
+          const localRes = await fetchWithTimeout(`./daily-online.json?v=${todayKey}${forceRefresh ? '&r=' + Date.now() : ''}`, 4000).catch(() => null);
+          if (localRes && localRes.ok) {
+            const pack = await localRes.json().catch(() => null);
+            if (pack) mergePack(pack);
           }
 
-          liveOnlineItems = { trivia: addedTrivia.slice(-24), ideas: addedIdeas.slice(-12) };
-          state.dailyOnlineCache = { date: todayKey, ...liveOnlineItems };
-          saveState();
-          updateLiveStatusText();
+          // 2) Live Cloudflare Workers AI daily-pack (refreshes fresh if reachable)
+          const apiUrl = IS_HTTP && location.hostname.endsWith('workers.dev')
+            ? `/api/daily-pack${forceRefresh ? '?fresh=' + Date.now() : ''}`
+            : `${AI_API_BASE}/api/daily-pack${forceRefresh ? '?fresh=' + Date.now() : ''}`;
+          const apiRes = await fetchWithTimeout(apiUrl, 4500).catch(() => null);
+          if (apiRes && apiRes.ok) {
+            const pack = await apiRes.json().catch(() => null);
+            if (pack) mergePack(pack);
+          }
 
-          if (forceOneMore) {
-            if (currentMode === 'trivia' && liveOnlineItems.trivia.length) {
-              currentCard = liveOnlineItems.trivia[liveOnlineItems.trivia.length - 1];
-              currentCardIsDaily = false;
-              renderMysteryCard();
-              showToast('🌐 已联网拉取一条全新冷知识！');
-            } else if (liveOnlineItems.ideas.length) {
-              currentMode = 'ideas';
-              syncModeTabUI();
-              currentCard = liveOnlineItems.ideas[liveOnlineItems.ideas.length - 1];
-              currentCardIsDaily = false;
-              renderMysteryCard();
-              showToast('🌐 已联网拉取一条今日新鲜内容！');
-            } else if (liveOnlineItems.trivia.length) {
-              currentMode = 'trivia';
-              syncModeTabUI();
-              currentCard = liveOnlineItems.trivia[liveOnlineItems.trivia.length - 1];
-              currentCardIsDaily = false;
-              renderMysteryCard();
-              showToast('🌐 已联网拉取一条今日新鲜冷知识！');
-            }
+          // 3) Hitokoto live Chinese quote
+          const hCard = await fetchDailyHitokotoCard().catch(() => null);
+          if (hCard) mergePack({ ideas: [hCard] });
+
+          updateLiveStatusText();
+          if (forceRefresh) {
+            currentCard = pickRandomCard(currentMode, true);
+            currentCardIsDaily = false;
+            renderMysteryCard();
+            showToast('🌐 已同步今日联网新卡片！');
           }
         } catch (_) {
           updateLiveStatusText();
         }
       }
 
+      let isAiGenerating = false;
+      async function generateLiveAiCard() {
+        if (isAiGenerating) return;
+        isAiGenerating = true;
+        const aiBtn = document.getElementById('aiGenBtn');
+        const oldLabel = aiBtn.textContent;
+        aiBtn.textContent = '⏳ 联网生成中…';
+        aiBtn.disabled = true;
+        setCatSpeech('喵！正在联网召唤一条全新的盲盒卡片…', false, 5000);
+
+        try {
+          const weatherText = (document.getElementById('weatherTemp')?.textContent || '') + ' ' + (document.getElementById('weatherDesc')?.textContent || '');
+          const genBase = IS_HTTP && location.hostname.endsWith('workers.dev') ? '' : AI_API_BASE;
+          const url = `${genBase}/api/generate?mode=${encodeURIComponent(currentMode)}&cat=${encodeURIComponent(selectedIdeaCat)}&weather=${encodeURIComponent(weatherText.trim())}`;
+          const res = await fetchWithTimeout(url, 8000);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data && data.ok && data.card) {
+            mergePack({ [currentMode]: [data.card] });
+            currentCard = data.card;
+            currentCardIsDaily = false;
+            renderMysteryCard();
+            triggerCatClack('✨');
+            setCatSpeech('叮！新鲜出炉一条联网 AI 现造卡片～', false, 3200);
+            showToast('✨ 已联网 AI 实时生成全新卡片！');
+            return;
+          }
+          throw new Error('empty_card');
+        } catch (_) {
+          // Graceful fallback for mobile networks where workers.dev is unreachable:
+          // Try live Hitokoto (for ideas) or draw from today's freshly synced daily-online.json AI pack!
+          let fallbackCard = null;
+          if (currentMode === 'ideas') {
+            fallbackCard = await fetchDailyHitokotoCard().catch(() => null);
+            if (fallbackCard) mergePack({ ideas: [fallbackCard] });
+          }
+          if (!fallbackCard) {
+            fallbackCard = pickRandomCard(currentMode, true);
+          }
+          currentCard = fallbackCard;
+          currentCardIsDaily = false;
+          renderMysteryCard();
+          triggerCatClack('🌐');
+          showToast(fallbackCard && fallbackCard.isOnline ? '🌐 已从今日联网 AI 题包抽出一张新卡！' : '🎲 实时 AI 通道繁忙，已为你抽取新盲盒');
+        } finally {
+          isAiGenerating = false;
+          aiBtn.textContent = oldLabel;
+          aiBtn.disabled = false;
+        }
+      }
+
+      document.getElementById('aiGenBtn').addEventListener('click', generateLiveAiCard);
       document.getElementById('refreshFeedBtn').addEventListener('click', () => {
         triggerCatClack('🌐');
         syncDailyOnlineFeed(true);
@@ -1794,17 +1806,16 @@ window.WORK_APP_DATA = {
 
       function getPool(mode) {
         if (mode === 'ideas') {
-          const allIdeas = [...DATA.ideas, ...liveOnlineItems.ideas];
+          const allIdeas = [...liveOnlineItems.ideas, ...DATA.ideas];
           if (selectedIdeaCat === 'all') return allIdeas;
           if (selectedIdeaCat === 'weather') {
-            // Prioritize current Beijing weather first
-            const matched = allIdeas.filter(i => i.cat === 'weather' && i.weather === currentWeatherKey);
+            const matched = allIdeas.filter(i => i.cat === 'weather' && (!i.weather || i.weather === currentWeatherKey));
             return matched.length ? matched : allIdeas.filter(i => i.cat === 'weather');
           }
           return allIdeas.filter(i => i.cat === selectedIdeaCat);
         }
-        if (mode === 'trivia') return [...DATA.trivia, ...liveOnlineItems.trivia];
-        return DATA.psychology;
+        if (mode === 'trivia') return [...liveOnlineItems.trivia, ...DATA.trivia];
+        return [...liveOnlineItems.psychology, ...DATA.psychology];
       }
 
       function pickDailyCard(mode) {
@@ -1813,12 +1824,18 @@ window.WORK_APP_DATA = {
         return pool[idx];
       }
 
-      function pickRandomCard(mode) {
+      function pickRandomCard(mode, preferOnline = false) {
         const pool = getPool(mode);
-        // Prefer unseen items so it never feels repetitive!
+        const onlineUnseen = pool.filter(item => item.isOnline && !state.seenIds.includes(item.id) && (!currentCard || item.id !== currentCard.id));
+        if ((preferOnline || Math.random() < 0.35) && onlineUnseen.length) {
+          const chosen = onlineUnseen[Math.floor(Math.random() * onlineUnseen.length)];
+          state.seenIds.push(chosen.id);
+          if (state.seenIds.length > 260) state.seenIds.shift();
+          saveState();
+          return chosen;
+        }
         let unseen = pool.filter(item => !state.seenIds.includes(item.id) && (!currentCard || item.id !== currentCard.id));
         if (!unseen.length) {
-          // Reset seen tracking for this pool smoothly
           const poolIds = new Set(pool.map(x => x.id));
           state.seenIds = state.seenIds.filter(id => !poolIds.has(id));
           unseen = pool.filter(item => !currentCard || item.id !== currentCard.id);
@@ -1875,7 +1892,9 @@ window.WORK_APP_DATA = {
         const actionBox = document.getElementById('cardActionBox');
         const favBtn = document.getElementById('cardFavBtn');
 
-        if (c.isOnline) {
+        if (c.isAi) {
+          sourceBadge.textContent = '✨ AI 联网生成签';
+        } else if (c.isOnline) {
           sourceBadge.textContent = '🌐 今日联网新鲜签';
         } else {
           sourceBadge.textContent = currentCardIsDaily ? '📅 今日限定签' : '🎲 随机盲盒';
