@@ -15,17 +15,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch today's AI daily pack from Cloudflare Workers AI
+      - name: Fetch today's AI daily packs (team & public)
         run: |
-          curl -fsSL "https://moyu.bj-moyu-station.workers.dev/api/daily-pack?fresh=$(date +%s)" -o daily-online.json
-          node -e "const d = JSON.parse(require('fs').readFileSync('daily-online.json','utf8')); if(!d.ideas || !d.ideas.length) throw new Error('empty pack');"
+          TS=$(date +%s)
+          curl -fsSL "https://moyu.bj-moyu-station.workers.dev/api/daily-pack?scope=team&fresh=${TS}" -o daily-online.json
+          curl -fsSL "https://moyu.bj-moyu-station.workers.dev/api/daily-pack?scope=public&fresh=${TS}" -o daily-online-public.json
+          node -e "for (const f of ['daily-online.json','daily-online-public.json']) { const d = JSON.parse(require('fs').readFileSync(f,'utf8')); if(!d.ideas || !d.ideas.length) throw new Error('empty ' + f); }"
 
-      - name: Commit updated daily-online.json
+      - name: Commit updated daily packs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add daily-online.json
+          git add daily-online.json daily-online-public.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh daily AI blind-box pack"
+            git commit -m "chore: refresh daily AI blind-box packs"
             git push
           fi
