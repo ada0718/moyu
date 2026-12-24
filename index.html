@@ -469,6 +469,31 @@
       font-weight: 600;
       line-height: 1.55;
     }
+    .mystery-title.quote-style {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: 19px;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+    }
+    .quote-author {
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      text-align: right;
+    }
+    .calendar-yi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
     .mystery-desc {
       margin: 0;
       font-size: 13.5px;
@@ -770,6 +795,7 @@
           <div id="cardIcon" class="mystery-icon">🍵</div>
           <div style="flex: 1; min-width: 0;">
             <p id="cardTitle" class="mystery-title"></p>
+            <p id="cardAuthor" class="quote-author hidden"></p>
             <p id="cardBody" class="mystery-desc"></p>
             <div id="cardActionBox" class="action-note hidden"></div>
           </div>
@@ -1139,6 +1165,55 @@ window.WORK_APP_DATA = {
     { id: 'p35', tag: '睡眠', icon: '🌙', title: '报复性熬夜心理', body: '白天感觉时间不属于自己，晚上就忍不住刷手机补偿自由，结果第二天更困更累。', action: '在白天就堂堂正正留出几段属于自己的“高质量微摸鱼”，晚上反而更容易心满意足早点睡。' }
   ],
 
+  // ==================== 单向历风格「今日签」每日一句 (45条) ====================
+  dailyCalendar: [
+    { id: 'cal01', yi: '宜 晒太阳', quote: '一定要爱着点什么，恰似草木对光阴的钟情。', author: '汪曾祺《人间草木》', note: '忙里偷闲看一眼窗外的光，今天也会温柔一点。' },
+    { id: 'cal02', yi: '宜 慢半拍', quote: '从前的日色变得慢，车，马，邮件都慢，一生只够爱一个人。', author: '木心《从前慢》', note: '世界跑得再快，你也可以按自己的节奏呼吸。' },
+    { id: 'cal03', yi: '宜 保持热烈', quote: '在隆冬，我终于知道，我身上有一个不可战胜的夏天。', author: '阿尔贝·加缪《夏天》', note: '哪怕外面降温，心里也可以留一处暖融融的角落。' },
+    { id: 'cal04', yi: '宜 放空片刻', quote: '生活不是为了赶路，而是为了感受路。', author: '丰子恺', note: '停下来喝半杯温水，不算浪费时间。' },
+    { id: 'cal05', yi: '宜 温柔待己', quote: '且视他人之疑目如盏盏鬼火，大胆地去走你的夜路。', author: '史铁生《病隙碎笔》', note: '不必事事讨好，按自己舒服的方式把今天过完。' },
+    { id: 'cal06', yi: '宜 留白', quote: '万物皆有裂痕，那是光照进来的地方。', author: '莱昂纳德·科恩《Anthem》', note: '允许今天有一点不完美，轻松才走得远。' },
+    { id: 'cal07', yi: '宜 喝热茶', quote: '人间有味是清欢。', author: '苏轼《浣溪沙》', note: '一杯热茶、一点清风，寻常日子里就有好滋味。' },
+    { id: 'cal08', yi: '宜 赏小确幸', quote: '没有小确幸的人生，不过是干巴巴的沙漠罢了。', author: '村上春树《兰格汉斯岛的午后》', note: '今天下班前，先给自己挑一件小小的开心事。' },
+    { id: 'cal09', yi: '宜 听从内心', quote: '我们曾如此渴望命运的波澜，到最后才发现，人生最曼妙的风景，竟是内心的淡定与从容。', author: '杨绛《一百岁感言》', note: '稳住自己的小节奏，喧嚣自然退后两步。' },
+    { id: 'cal10', yi: '宜 散步', quote: '我走得很慢，但我从不后退。', author: '亚伯拉罕·林肯', note: '今天推进一小步，就已经足够体面。' },
+    { id: 'cal11', yi: '宜 保持好奇', quote: '一个人只拥有此生此世是不够的，他还应该拥有诗意的世界。', author: '王小波《万寿寺》', note: '工作之外，记得给自己留一点有趣的念想。' },
+    { id: 'cal12', yi: '宜 看云', quote: '云在青天水在瓶。', author: '李翱《赠药山高僧惟俨》', note: '抬头看看窗外的天色，很多琐事一下子就变轻了。' },
+    { id: 'cal13', yi: '宜 轻装上阵', quote: '凡是过往，皆为序章。', author: '威廉·莎士比亚《暴风雨》', note: '昨天的疲惫留在昨天，今天重新轻盈开场。' },
+    { id: 'cal14', yi: '宜 吃顿好的', quote: '四方食事，不过一碗人间烟火。', author: '汪曾祺《五味》', note: '认真想一想今晚吃什么，也是认真爱生活。' },
+    { id: 'cal15', yi: '宜 独处五分钟', quote: '真正的宁静不是避开车马喧嚣，而是在心中修篱种菊。', author: '林徽因', note: '戴上耳机静静发两分钟呆，把电量补回来。' },
+    { id: 'cal16', yi: '宜 怀抱盼头', quote: '人活着总要有点盼头，哪怕只是等一场落日、一顿晚饭。', author: '老舍', note: '距离 17:30 又近了一点，傍晚的风已经在路上了。' },
+    { id: 'cal17', yi: '宜 顺其自然', quote: '行到水穷处，坐看云起时。', author: '王维《终南别业》', note: '卡壳的时候别硬拧，起身走两步灵感自己会来。' },
+    { id: 'cal18', yi: '宜 读两页闲书', quote: '天堂应该是图书馆的模样。', author: '豪尔赫·路易斯·博尔赫斯《关于天赐的诗》', note: '偶尔看一条冷知识或两页闲书，大脑会很愉悦。' },
+    { id: 'cal19', yi: '宜 微笑', quote: '世界上只有一种真正的英雄主义，那就是在认清生活的真相后依然热爱生活。', author: '罗曼·罗兰《米开朗琪罗传》', note: '平凡的一天里，也藏着闪闪发光的小瞬间。' },
+    { id: 'cal20', yi: '宜 感受微风', quote: '清风徐来，水波不兴。', author: '苏轼《赤壁赋》', note: '深吸一口气，让紧绷的肩膀轻轻落下来。' },
+    { id: 'cal21', yi: '宜 做自己', quote: '满地都是六便士，他却抬头看见了月亮。', author: '毛姆《月亮与六便士》', note: '踏实搬砖的同时，也别忘了抬头看看自己的月亮。' },
+    { id: 'cal22', yi: '宜 珍惜当下', quote: '你浪费在玫瑰花上的时间，才使你的玫瑰花变得如此重要。', author: '圣埃克苏佩里《小王子》', note: '用心对待的一杯茶、一次闲聊，都让今天有了温度。' },
+    { id: 'cal23', yi: '宜 准点下班', quote: '日出而作，日落而息，这本就是人间最妥帖的节律。', author: '梁实秋《雅舍小品》', note: '把该做的事稳稳收尾，准点把时间还给自己。' },
+    { id: 'cal24', yi: '宜 听一首老歌', quote: '音乐是时光的琥珀，把曾经的美好轻轻封存。', author: '卡尔维诺', note: '点开一首喜欢的歌，给工位加上一层温柔滤镜。' },
+    { id: 'cal25', yi: '宜 保持松弛', quote: '人不是机器，偶尔慢下来，才听得见生活细微的声响。', author: '林清玄《人间有味是清欢》', note: '松弛不是躺平，是让自己更持久地发光。' },
+    { id: 'cal26', yi: '宜 远眺', quote: '眼睛望向远处时，心也会跟着宽阔起来。', author: '亨利·戴维·梭罗《瓦尔登湖》', note: '离开屏幕看远处 20 秒，给双眼和思绪放个小假。' },
+    { id: 'cal27', yi: '宜 收藏微光', quote: '岁月极美，在于它必然的流逝。春花，秋月，夏日，冬雪。', author: '三毛《岁月》', note: '今天窗外的光影，也只属于今天这一天。' },
+    { id: 'cal28', yi: '宜 坦然', quote: '莫听穿林打叶声，何妨吟啸且徐行。', author: '苏轼《定风波》', note: '大事小事，稳稳当当一件件处理就好。' },
+    { id: 'cal29', yi: '宜 善待身体', quote: '身体是灵魂的居所，要常常给它通风、晒太阳。', author: '蒙田《随笔集》', note: '记得每 45 分钟起来伸个懒腰、喝口水。' },
+    { id: 'cal30', yi: '宜 发现美好', quote: '生活中并不缺少美，而是缺少发现美的眼睛。', author: '奥古斯特·罗丹', note: '路过一盆绿植、一束阳光，都值得多看两秒。' },
+    { id: 'cal31', yi: '宜 宽心', quote: '人间没有不弯的路，世上没有不谢的花，通往成功的路不会平坦宽阔，实现自我的梦不会一帆风顺。', author: '季羡林', note: '慢慢来，比较快，今天已经做得够好了。' },
+    { id: 'cal32', yi: '宜 轻声寒暄', quote: '人海茫茫，一句随口的问候，就能让彼此的白天暖一度。', author: '沈从文', note: '去茶水间遇到熟人，顺手点个头聊两句吧。' },
+    { id: 'cal33', yi: '宜 保持清醒', quote: '知足不辱，知止不殆，可以长久。', author: '老子《道德经》', note: '懂得适时歇一歇的人，反而更有后劲。' },
+    { id: 'cal34', yi: '宜 幻想远方', quote: '世界很大，风很自由，总有一天你会站在你向往的风景里。', author: '赫尔曼·黑塞', note: '午间花三分钟云逛一座想去的城市吧。' },
+    { id: 'cal35', yi: '宜 整理桌面', quote: '外在的秩序，往往能悄悄安抚内在的浮躁。', author: '阿兰·德波顿', note: '把水杯和便签归个位，思路立刻清爽起来。' },
+    { id: 'cal36', yi: '宜 感恩小事', quote: '心怀微光的人，连阴天都能走得轻盈。', author: '周国平', note: '想一件这周让你会心一笑的小事吧。' },
+    { id: 'cal37', yi: '宜 保持幽默', quote: '幽默感是成年人最好的减震器。', author: '钱锺书', note: '听个小段子笑一笑，疲惫瞬间消掉一半。' },
+    { id: 'cal38', yi: '宜 慢慢呼吸', quote: '每一个不曾起舞的日子，都是对生命的辜负。', author: '弗里德里希·尼采', note: '哪怕是普通的工作日，也可以过得有滋有味。' },
+    { id: 'cal39', yi: '宜 欣赏晚霞', quote: '落日归山海，山海藏深意。', author: '《诗意人间》', note: '傍晚记得看一眼天边有没有温柔的晚霞。' },
+    { id: 'cal40', yi: '宜 给自己鼓掌', quote: '哪怕是一颗微小的星星，也在认真照亮自己那一方夜空。', author: '宫泽贤治', note: '别忽略自己今天稳稳完成的小进展。' },
+    { id: 'cal41', yi: '宜 随性片刻', quote: '采菊东篱下，悠然见南山。', author: '陶渊明《饮酒》', note: '在工位上也能拥有三分钟的悠然心境。' },
+    { id: 'cal42', yi: '宜 保持童心', quote: '所有的大人都曾经是小孩，虽然只有少数人记得。', author: '圣埃克苏佩里《小王子》', note: '戳一戳屏幕上的值班猫猫，保持一点可爱的好奇心。' },
+    { id: 'cal43', yi: '宜 从容收尾', quote: '不乱于心，不困于情，不畏将来，不念过往。', author: '丰子恺', note: '把今天手头的事稳稳落地，晚上安心休息。' },
+    { id: 'cal44', yi: '宜 积蓄力量', quote: '真正的发现之旅不在于寻找新的风景，而在于拥有新的眼光。', author: '马塞尔·普鲁斯特《追忆似水年华》', note: '换个心情看日常，平淡里也有新鲜感。' },
+    { id: 'cal45', yi: '宜 早点休息', quote: '夜晚是用来归还白天的疲惫，而不是透支明天的清晨。', author: '茨威格', note: '今晚对自己好一点，早点洗漱钻进暖被窝。' }
+  ],
+
   // 45分钟伸懒腰随机提示（同样只出现姓名，无标签）
   stretchActions: [
     '起来伸个大懒腰！顺便去给魁哥倒杯茶，自己也接半杯温水',
@@ -1174,11 +1249,14 @@ window.WORK_APP_DATA = {
       }
 
       const STORAGE_KEY = 'bj_moyu_cat_station_v2';
-      const BEIJING = { name: '北京', lat: 39.9042, lon: 116.4074 };
+      const APP_SCOPE = 'team'; // 'team' | 'public'
+      const ALLOW_CITY_SWITCH = false;
+      const PRESET_CITIES = (DATA.presetCities && DATA.presetCities.length) ? DATA.presetCities : [{ name: '北京', lat: 39.9042, lon: 116.4074 }];
+      let cityIdx = 0;
       const nowInit = new Date();
       const todayKey = `${nowInit.getFullYear()}-${String(nowInit.getMonth() + 1).padStart(2, '0')}-${String(nowInit.getDate()).padStart(2, '0')}`;
       const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-      document.getElementById('dateSub').textContent = `${nowInit.getMonth() + 1}月${nowInit.getDate()}日 ${weekdays[nowInit.getDay()]} · 北京实时联动`;
+      document.getElementById('dateSub').textContent = `${nowInit.getMonth() + 1}月${nowInit.getDate()}日 ${weekdays[nowInit.getDay()]} · ${ALLOW_CITY_SWITCH ? '实时天气联动' : '北京实时联动'}`;
 
       // 8 cute cat breeds inspired by Clack-Clack's multi-cat rotation
       const CATS = [
@@ -1482,12 +1560,15 @@ window.WORK_APP_DATA = {
       const IS_HTTP = false;
 
       async function fetchBeijingWeather() {
+        const curCity = PRESET_CITIES[cityIdx] || PRESET_CITIES[0];
+        const cityLabelEl = document.querySelector('.weather-title span');
+        if (cityLabelEl) cityLabelEl.textContent = curCity.name;
         const subEl = document.getElementById('weatherSub');
-        subEl.textContent = '正在刷新北京实时天气…';
+        subEl.textContent = `正在刷新${curCity.name}实时天气…`;
         try {
-          const url = IS_HTTP
+          const url = IS_HTTP && !ALLOW_CITY_SWITCH
             ? '/api/weather'
-            : `https://api.open-meteo.com/v1/forecast?latitude=${BEIJING.lat}&longitude=${BEIJING.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=Asia%2FShanghai`;
+            : `https://api.open-meteo.com/v1/forecast?latitude=${curCity.lat}&longitude=${curCity.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=Asia%2FShanghai`;
           const res = await fetch(url);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const json = await res.json();
@@ -1502,13 +1583,33 @@ window.WORK_APP_DATA = {
           document.getElementById('weatherIcon').textContent = mapped.icon;
           document.getElementById('weatherTemp').textContent = `${temp}°C`;
           document.getElementById('weatherDesc').textContent = mapped.desc;
-          subEl.textContent = `体感 ${feels}°C · 湿度 ${hum}% · 风速 ${wind}km/h`;
+          subEl.textContent = `体感 ${feels}°C · 湿度 ${hum}% · 风速 ${wind}km/h${ALLOW_CITY_SWITCH ? ' · 点城市可切换' : ''}`;
           renderWeatherFx(currentWeatherKey);
           renderWeatherTip(false);
         } catch (_) {
           document.getElementById('weatherDesc').textContent = '离线';
-          subEl.textContent = '联网后自动同步北京实时天气';
+          subEl.textContent = '联网后自动同步实时天气';
           renderWeatherTip(false);
+        }
+      }
+
+      if (ALLOW_CITY_SWITCH) {
+        const wBox = document.querySelector('.weather-pill-box');
+        if (wBox) {
+          wBox.style.cursor = 'pointer';
+          wBox.title = '点击切换城市';
+          wBox.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            e.stopPropagation();
+            cityIdx = (cityIdx + 1) % PRESET_CITIES.length;
+            try { localStorage.setItem(STORAGE_KEY + '_city', String(cityIdx)); } catch (_) {}
+            fetchBeijingWeather();
+            showToast(`已切换城市：${PRESET_CITIES[cityIdx].name}`);
+          });
+          try {
+            const savedCity = Number(localStorage.getItem(STORAGE_KEY + '_city'));
+            if (Number.isInteger(savedCity) && PRESET_CITIES[savedCity]) cityIdx = savedCity;
+          } catch (_) {}
         }
       }
 
@@ -1603,9 +1704,10 @@ window.WORK_APP_DATA = {
           }
 
           // 2) Live Cloudflare Workers AI daily-pack (refreshes fresh if reachable)
+          const scopeParam = `scope=${APP_SCOPE}`;
           const apiUrl = IS_HTTP && location.hostname.endsWith('workers.dev')
-            ? `/api/daily-pack${forceRefresh ? '?fresh=' + Date.now() : ''}`
-            : `${AI_API_BASE}/api/daily-pack${forceRefresh ? '?fresh=' + Date.now() : ''}`;
+            ? `/api/daily-pack?${scopeParam}${forceRefresh ? '&fresh=' + Date.now() : ''}`
+            : `${AI_API_BASE}/api/daily-pack?${scopeParam}${forceRefresh ? '&fresh=' + Date.now() : ''}`;
           const apiRes = await fetchWithTimeout(apiUrl, 4500).catch(() => null);
           if (apiRes && apiRes.ok) {
             const pack = await apiRes.json().catch(() => null);
@@ -1641,7 +1743,7 @@ window.WORK_APP_DATA = {
         try {
           const weatherText = (document.getElementById('weatherTemp')?.textContent || '') + ' ' + (document.getElementById('weatherDesc')?.textContent || '');
           const genBase = IS_HTTP && location.hostname.endsWith('workers.dev') ? '' : AI_API_BASE;
-          const url = `${genBase}/api/generate?mode=${encodeURIComponent(currentMode)}&cat=${encodeURIComponent(selectedIdeaCat)}&weather=${encodeURIComponent(weatherText.trim())}`;
+          const url = `${genBase}/api/generate?scope=${APP_SCOPE}&mode=${encodeURIComponent(currentMode)}&cat=${encodeURIComponent(selectedIdeaCat)}&weather=${encodeURIComponent(weatherText.trim())}`;
           const res = await fetchWithTimeout(url, 8000);
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
@@ -1818,10 +1920,14 @@ window.WORK_APP_DATA = {
         return [...liveOnlineItems.psychology, ...DATA.psychology];
       }
 
-      function pickDailyCard(mode) {
-        const pool = getPool(mode);
-        const idx = dayHash(`${todayKey}:${mode}:${selectedIdeaCat}`) % pool.length;
-        return pool[idx];
+      function pickDailyCard() {
+        const cal = DATA.dailyCalendar || [];
+        if (cal.length) {
+          const item = cal[dayHash(`${todayKey}:owspace`) % cal.length];
+          return { ...item, isCalendar: true };
+        }
+        const pool = getPool(currentMode);
+        return pool[dayHash(`${todayKey}:${currentMode}:${selectedIdeaCat}`) % pool.length];
       }
 
       function pickRandomCard(mode, preferOnline = false) {
@@ -1888,41 +1994,61 @@ window.WORK_APP_DATA = {
         const extraBadge = document.getElementById('cardExtraBadge');
         const iconEl = document.getElementById('cardIcon');
         const titleEl = document.getElementById('cardTitle');
+        const authorEl = document.getElementById('cardAuthor');
         const bodyEl = document.getElementById('cardBody');
         const actionBox = document.getElementById('cardActionBox');
         const favBtn = document.getElementById('cardFavBtn');
 
-        if (c.isAi) {
-          sourceBadge.textContent = '✨ AI 联网生成签';
-        } else if (c.isOnline) {
-          sourceBadge.textContent = '🌐 今日联网新鲜签';
-        } else {
-          sourceBadge.textContent = currentCardIsDaily ? '📅 今日限定签' : '🎲 随机盲盒';
-        }
+        titleEl.classList.remove('quote-style');
+        authorEl.classList.add('hidden');
+        catBadge.className = 'tag';
 
-        if (currentMode === 'ideas') {
-          catBadge.textContent = catLabelMap[c.cat] || '🐟 摸鱼点子';
-          extraBadge.textContent = `⏱ ${c.dur || '3 分钟'}`;
+        if (c.isCalendar) {
+          sourceBadge.textContent = `📅 今日签 · ${nowInit.getMonth() + 1}月${nowInit.getDate()}日`;
+          catBadge.className = 'calendar-yi-badge';
+          catBadge.textContent = c.yi || '宜 慢半拍';
+          extraBadge.textContent = weekdays[nowInit.getDay()];
           extraBadge.classList.remove('hidden');
-          iconEl.textContent = c.mascot || '🐟';
-          titleEl.textContent = c.text;
-          bodyEl.textContent = `🫧 ${c.tip}`;
-          actionBox.classList.add('hidden');
-        } else if (currentMode === 'trivia') {
-          catBadge.textContent = c.tag || '冷知识';
-          extraBadge.classList.add('hidden');
-          iconEl.textContent = c.icon || '🤯';
-          titleEl.textContent = c.title;
-          bodyEl.textContent = c.body;
+          iconEl.textContent = '🗓️';
+          titleEl.classList.add('quote-style');
+          titleEl.textContent = `“${c.quote}”`;
+          authorEl.textContent = `—— ${c.author}`;
+          authorEl.classList.remove('hidden');
+          bodyEl.textContent = `🫧 ${c.note}`;
           actionBox.classList.add('hidden');
         } else {
-          catBadge.textContent = `心理学 · ${c.tag}`;
-          extraBadge.classList.add('hidden');
-          iconEl.textContent = c.icon || '🧠';
-          titleEl.textContent = c.title;
-          bodyEl.textContent = c.body;
-          actionBox.textContent = `💡 工位轻实操：${c.action}`;
-          actionBox.classList.remove('hidden');
+          if (c.isAi) {
+            sourceBadge.textContent = '✨ AI 联网生成签';
+          } else if (c.isOnline) {
+            sourceBadge.textContent = '🌐 今日联网新鲜签';
+          } else {
+            sourceBadge.textContent = '🎲 随机盲盒';
+          }
+
+          if (currentMode === 'ideas') {
+            catBadge.textContent = catLabelMap[c.cat] || '🐟 摸鱼点子';
+            extraBadge.textContent = `⏱ ${c.dur || '3 分钟'}`;
+            extraBadge.classList.remove('hidden');
+            iconEl.textContent = c.mascot || '🐟';
+            titleEl.textContent = c.text;
+            bodyEl.textContent = `🫧 ${c.tip}`;
+            actionBox.classList.add('hidden');
+          } else if (currentMode === 'trivia') {
+            catBadge.textContent = c.tag || '冷知识';
+            extraBadge.classList.add('hidden');
+            iconEl.textContent = c.icon || '🤯';
+            titleEl.textContent = c.title;
+            bodyEl.textContent = c.body;
+            actionBox.classList.add('hidden');
+          } else {
+            catBadge.textContent = `心理学 · ${c.tag}`;
+            extraBadge.classList.add('hidden');
+            iconEl.textContent = c.icon || '🧠';
+            titleEl.textContent = c.title;
+            bodyEl.textContent = c.body;
+            actionBox.textContent = `💡 工位轻实操：${c.action}`;
+            actionBox.classList.remove('hidden');
+          }
         }
 
         favBtn.textContent = isFav(c.id) ? '★ 已收藏' : '☆ 收藏';
@@ -1930,7 +2056,7 @@ window.WORK_APP_DATA = {
 
         const dailyBtnEl = document.getElementById('dailySignBtn');
         if (dailyBtnEl) {
-          dailyBtnEl.textContent = currentCardIsDaily ? '📅 已是今日签' : '📅 回到今日签';
+          dailyBtnEl.textContent = c.isCalendar ? '📅 已是今日签' : '📅 回到今日签';
         }
 
         const content = document.getElementById('mysteryContent');
@@ -1943,8 +2069,8 @@ window.WORK_APP_DATA = {
         btn.addEventListener('click', () => {
           currentMode = btn.dataset.mode;
           syncModeTabUI();
-          currentCard = pickDailyCard(currentMode);
-          currentCardIsDaily = true;
+          currentCard = pickRandomCard(currentMode);
+          currentCardIsDaily = false;
           renderMysteryCard();
           triggerCatClack(currentMode === 'ideas' ? '🐟' : currentMode === 'trivia' ? '🤯' : '🧠');
         });
@@ -1958,18 +2084,18 @@ window.WORK_APP_DATA = {
       });
 
       document.getElementById('dailySignBtn').addEventListener('click', () => {
-        const dailyItem = pickDailyCard(currentMode);
-        const alreadyOnDaily = currentCardIsDaily && currentCard && dailyItem && currentCard.id === dailyItem.id;
+        const dailyItem = pickDailyCard();
+        const alreadyOnDaily = currentCard && currentCard.isCalendar && dailyItem && currentCard.id === dailyItem.id;
         currentCard = dailyItem;
         currentCardIsDaily = true;
         renderMysteryCard();
         triggerCatClack('📅');
         if (alreadyOnDaily) {
-          showToast('📅 当前展示的就是今日限定签啦！点「再抽一张」换新盲盒');
-          setCatSpeech('喵～这张就是今天专属的今日签，点「再抽一张」试试手气！', false, 3200);
+          showToast(`📅 今日「${dailyItem.yi || '慢半拍'}」· 点「再抽一张」开启盲盒`);
+          setCatSpeech(`今日${dailyItem.yi || '宜慢半拍'}～点「再抽一张」试试手气！`, false, 3200);
         } else {
-          showToast('📅 已切回今日限定签');
-          setCatSpeech('已帮你翻回今天专属的今日限定签啦～', false, 2600);
+          showToast('📅 已切回今日每日一句');
+          setCatSpeech(`今日${dailyItem.yi || '宜慢半拍'}，慢慢来～`, false, 2600);
         }
       });
 
@@ -1977,7 +2103,8 @@ window.WORK_APP_DATA = {
         const c = currentCard;
         if (!c) return;
         let text = '';
-        if (currentMode === 'ideas') text = `${c.text}（${c.tip}）`;
+        if (c.isCalendar) text = `【${c.yi}】“${c.quote}” —— ${c.author}`;
+        else if (currentMode === 'ideas') text = `${c.text}（${c.tip}）`;
         else if (currentMode === 'trivia') text = `【冷知识】${c.title}：${c.body}`;
         else text = `【${c.title}】${c.body} 实操：${c.action}`;
         copyText(text);
@@ -1992,9 +2119,9 @@ window.WORK_APP_DATA = {
         } else {
           state.favs.unshift({
             id: c.id,
-            icon: c.mascot || c.icon || '✨',
-            title: c.text || c.title,
-            body: c.tip || c.body,
+            icon: c.isCalendar ? '🗓️' : (c.mascot || c.icon || '✨'),
+            title: c.isCalendar ? `【${c.yi}】“${c.quote}”` : (c.text || c.title),
+            body: c.isCalendar ? `—— ${c.author}` : (c.tip || c.body),
             action: c.action || ''
           });
           showToast('⭐ 已收藏');
